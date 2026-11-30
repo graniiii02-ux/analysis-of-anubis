@@ -5,8 +5,8 @@
     "game": "《明日方舟：终末地》",
     "startDate": "2026-11-01",
     "endDate": "2026-11-30",
-    "fetchedAt": "2026-11-30T10:19:30.629Z",
-    "lastAttemptAt": "2026-11-30T10:19:30.629Z",
+    "fetchedAt": "2026-11-30T10:20:19.715Z",
+    "lastAttemptAt": "2026-11-30T10:20:19.715Z",
     "coverage": "partial",
     "sourceStatus": [
       {
@@ -59,7 +59,7 @@
     ],
     "totalPosts": 88,
     "videoCount": 24,
-    "totalVideoViews": 5605345
+    "totalVideoViews": 5605372
   },
   "overview": {
     "headline": "11 月已收录 88 条官方渠道发布，运营类最多（38 条）",
@@ -113,7 +113,7 @@
       "endDate": "2026-11-10",
       "range": "11/01 - 11/10",
       "postCount": 20,
-      "totalViews": 1239245,
+      "totalViews": 1239246,
       "topTypes": [
         "运营类 7 条",
         "角色相关 4 条",
@@ -159,7 +159,7 @@
       "endDate": "2026-11-30",
       "range": "11/21 - 11/30",
       "postCount": 57,
-      "totalViews": 4362430,
+      "totalViews": 4362456,
       "topTypes": [
         "运营类 25 条",
         "PV&动画短片 7 条",
@@ -545,7 +545,7 @@
       "channel": "B站官方视频",
       "mediaType": "video",
       "metrics": {
-        "views": 1237242
+        "views": 1237243
       },
       "characters": [
         "明河"
@@ -1530,7 +1530,7 @@
       "channel": "B站官方视频",
       "mediaType": "video",
       "metrics": {
-        "views": 2811012
+        "views": 2811027
       },
       "characters": [],
       "topics": [],
@@ -2762,7 +2762,7 @@
       "channel": "B站官方视频",
       "mediaType": "video",
       "metrics": {
-        "views": 554663
+        "views": 554674
       },
       "characters": [
         "小刻"
