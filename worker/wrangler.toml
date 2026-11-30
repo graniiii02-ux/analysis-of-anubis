@@ -1,0 +1,11 @@
+name = "analysis-of-anubis-api"
+main = "src/index.mjs"
+compatibility_date = "2025-11-01"
+
+[vars]
+GH_OWNER = "graniiii02-ux"
+GH_REPO = "analysis-of-anubis"
+GH_BRANCH = "main"
+GH_WORKFLOW_FILE = "refresh-data.yml"
+START_DATE_ISO = "2026-11-01T00:00:00+08:00"
+COOLDOWN_MS = "15000"

@@ -1,5 +1,5 @@
 name: Refresh Official Dataset
-run-name: Refresh ${{ inputs.game || 'all' }} ${{ inputs.request_id || 'scheduled' }}
+run-name: Refresh ${{ inputs.game || 'yihuan' }} ${{ inputs.request_id || 'scheduled' }}
 
 on:
   schedule:
@@ -9,8 +9,8 @@ on:
       game:
         description: Game to refresh
         type: choice
-        options: [all, yihuan, endfield]
-        default: all
+        options: [yihuan]
+        default: yihuan
       request_id:
         description: Optional dashboard request ID
         required: false
@@ -42,7 +42,7 @@ jobs:
       - name: Fetch and analyze latest official posts
         id: collect
         env:
-          TARGET_GAME: ${{ inputs.game || 'all' }}
+          TARGET_GAME: ${{ inputs.game || 'yihuan' }}
         run: node scripts/refresh-dataset.mjs "$TARGET_GAME"
 
       - name: Commit and push updated dataset
@@ -50,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- data/dataset.json data/endfield.json
+          git add -- data/dataset.json
           if git diff --cached --quiet; then
             echo "No dataset changes to commit."
           else

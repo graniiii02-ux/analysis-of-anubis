@@ -19,10 +19,9 @@ const STAGE_COLORS = {
 
 const GAMES = {
   yihuan: { name: '异环', file: 'data/dataset.json', start: '2026-11-01', end: '' },
-  endfield: { name: '明日方舟：终末地', file: 'data/endfield.json', start: '2026-11-01', end: '2026-11-30' },
 };
-// A game is a separate navigable view. Back/forward, shared links and in-flight requests stay isolated.
-const gameId = new URLSearchParams(location.search).get('game') === 'endfield' ? 'endfield' : 'yihuan';
+const SITE_TITLE = '二游官方内容分析台';
+const gameId = 'yihuan';
 const game = GAMES[gameId];
 const state = {
   dataset: null,
@@ -119,7 +118,7 @@ function renderTypePill(type) {
 function renderTopMeta() {
   const meta = state.dataset?.meta;
   if (!meta) return;
-  $('periodLabel').textContent = game.end ? '2026 年 11 月' : meta.versionFocus || '2026-11-01 起';
+  $('periodLabel').textContent = `${game.name} · ${meta.versionFocus || '2026-11-01 起'}`;
   $('lastUpdatedText').textContent = meta.fetchedAt ? `上次采集：${formatBeijingIso(meta.fetchedAt)}` : '尚无成功采集时间';
   const badgesHtml = (meta.sourceStatus || [])
     .map((s) => {
@@ -493,7 +492,7 @@ function openDrawer(post) {
       <p>${esc(post.remark || '—')}${metricsParts.length ? '\n' + esc(metricsParts.join(' · ')) : ''}</p>
     </div>
     <div class="drawer-section">
-      <h4>${gameId === 'endfield' ? '收录内容（原文摘录或核验摘要）' : '官方原文摘录'}</h4>
+      <h4>官方原文摘录</h4>
       <p>${esc(post.body || post.title)}</p>
     </div>
     ${
@@ -588,10 +587,13 @@ function hydrateDataset(data) {
 }
 
 const GH_OWNER = 'graniiii02-ux';
-const GH_REPO = 'yihuan-social-analytics';
+const GH_REPO = 'analysis-of-anubis';
 const GH_BRANCH = 'main';
 const GH_WORKFLOW_FILE = 'refresh-data.yml';
 const GH_TOKEN_STORAGE_KEY = 'yihuan_analytics_gh_token';
+const WORKER_URL_STORAGE_KEY = 'anubis_live_worker_url';
+const LIVE_CACHE_STORAGE_KEY = 'anubis_live_dataset_cache';
+const DEFAULT_LIVE_API_BASE = 'https://analysis-of-anubis-api.analysis-of-anubis.workers.dev';
 const RAW_DATASET_URL = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${GH_BRANCH}/${game.file}`;
 const WORKFLOW_RUNS_API = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW_FILE}/runs?per_page=5`;
 const WORKFLOW_DISPATCH_API = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW_FILE}/dispatches`;
@@ -617,15 +619,71 @@ function setSavedGhToken(token) {
   updateSyncModeIndicators();
 }
 
+function normalizeBaseUrl(raw) {
+  const clean = String(raw || '').trim().replace(/\/+$/, '');
+  if (!clean) return '';
+  try {
+    const u = new URL(clean);
+    return ['https:', 'http:'].includes(u.protocol) ? u.origin + u.pathname.replace(/\/+$/, '') : '';
+  } catch {
+    return '';
+  }
+}
+
+function getSavedWorkerUrl() {
+  try {
+    return normalizeBaseUrl(localStorage.getItem(WORKER_URL_STORAGE_KEY) || '');
+  } catch {
+    return '';
+  }
+}
+
+function setSavedWorkerUrl(url) {
+  try {
+    const clean = normalizeBaseUrl(url);
+    if (clean) localStorage.setItem(WORKER_URL_STORAGE_KEY, clean);
+    else localStorage.removeItem(WORKER_URL_STORAGE_KEY);
+  } catch {}
+  updateSyncModeIndicators();
+}
+
+function getLiveApiBase() {
+  return getSavedWorkerUrl() || normalizeBaseUrl(DEFAULT_LIVE_API_BASE);
+}
+
+function readCachedLiveDataset() {
+  try {
+    const raw = sessionStorage.getItem(LIVE_CACHE_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return isValidDataset(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedLiveDataset(data) {
+  try {
+    if (isValidDataset(data)) sessionStorage.setItem(LIVE_CACHE_STORAGE_KEY, JSON.stringify(data));
+  } catch {}
+}
+
 function updateSyncModeIndicators() {
+  const hasWorker = Boolean(getLiveApiBase());
   const hasToken = Boolean(getSavedGhToken());
-  if (!$('refreshBtn').disabled) $('refreshBtnText').textContent = hasToken ? '立即采集' : '同步最新快照';
+  if (!$('refreshBtn').disabled) {
+    $('refreshBtnText').textContent = hasWorker || hasToken ? '立即更新' : '同步最新快照';
+  }
   const cfgBtn = $('syncConfigBtn');
   const badge = $('syncModeBadge');
-  if (cfgBtn) cfgBtn.classList.toggle('token-active', hasToken);
+  if (cfgBtn) cfgBtn.classList.toggle('token-active', hasWorker || hasToken);
   if (badge) {
-    badge.textContent = hasToken ? '当前游戏 · 即时采集已启用' : '同步已发布快照';
-    badge.classList.toggle('active', hasToken);
+    badge.textContent = hasWorker
+      ? 'Cloudflare Worker · 一键实时采集'
+      : hasToken
+        ? 'GitHub Token · 即时采集已启用'
+        : '同步已发布快照';
+    badge.classList.toggle('active', hasWorker || hasToken);
   }
 }
 
@@ -678,6 +736,13 @@ async function fetchLatestCloudDataset() {
 }
 
 async function fetchLatestWorkflowRun(token = '') {
+  const liveBase = getLiveApiBase();
+  if (liveBase && !token) {
+    try {
+      const res = await fetchJsonWithTimeout(`${liveBase}/api/runs?t=${Date.now()}`, { cache: 'no-store' }, 5000);
+      if (res.ok && res.json?.workflow_runs?.length) return res.json.workflow_runs[0];
+    } catch { /* Fall through to direct GitHub API */ }
+  }
   const headers = { Accept: 'application/vnd.github+json' };
   if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetchJsonWithTimeout(`${WORKFLOW_RUNS_API}&t=${Date.now()}`, { headers, cache: 'no-store' }, 8000);
@@ -699,6 +764,26 @@ function formatRunStatusLabel(run) {
 }
 
 async function refreshCloudRunStatusDisplay() {
+  const healthEl = $('workerHealthText');
+  const liveBase = getLiveApiBase();
+  if (healthEl) {
+    if (!liveBase) {
+      healthEl.textContent = '未配置（可在下方填写 Worker 地址）';
+    } else {
+      healthEl.textContent = '检测中…';
+      fetchJsonWithTimeout(`${liveBase}/api/health?t=${Date.now()}`, { cache: 'no-store' }, 5000)
+        .then((res) => {
+          if (res.ok && res.json?.ok) {
+            healthEl.textContent = res.json.hasGitHubSync ? '在线（实时抓取 + 自动写回仓库）' : '在线（实时直抓可用）';
+          } else {
+            healthEl.textContent = `异常（HTTP ${res.status || 'ERR'}）`;
+          }
+        })
+        .catch(() => {
+          healthEl.textContent = '当前网络无法直连（已启用自动降级；可开代理或绑定自定义域名）';
+        });
+    }
+  }
   const el = $('cloudRunStatusText');
   if (!el) return;
   el.textContent = '查询中…';
@@ -715,6 +800,7 @@ async function refreshCloudRunStatusDisplay() {
 }
 
 function openSyncModal() {
+  if ($('workerUrlInput')) $('workerUrlInput').value = getSavedWorkerUrl();
   $('ghTokenInput').value = getSavedGhToken();
   updateSyncModeIndicators();
   $('syncModalBackdrop').hidden = false;
@@ -728,10 +814,11 @@ function closeSyncModal() {
 }
 
 async function loadInitialData() {
-  $('gameHeading').textContent = `《${game.name}》官方内容分析台`;
-  document.title = `${game.name} · 官方社媒分析`;
-  document.querySelector(`[data-game="${gameId}"]`).setAttribute('aria-current', 'page');
-  $('periodLabel').textContent = game.end ? '2026 年 11 月' : '2026-11-01 起';
+  $('gameHeading').textContent = SITE_TITLE;
+  document.title = SITE_TITLE;
+  const navLink = document.querySelector(`[data-game="${gameId}"]`);
+  if (navLink) navLink.setAttribute('aria-current', 'page');
+  $('periodLabel').textContent = `${game.name} · 2026-11-01 起`;
   $('exportCsvBtn').disabled = true;
   for (const id of ['startDate', 'endDate']) {
     $(id).min = game.start;
@@ -740,6 +827,8 @@ async function loadInitialData() {
   $('startDate').value = game.start;
   $('endDate').value = game.end;
   updateSyncModeIndicators();
+  const cachedLive = readCachedLiveDataset();
+  if (cachedLive) hydrateDataset(cachedLive);
   // Display the local Pages asset immediately. The workflow may have committed a newer
   // snapshot without a Pages rebuild, so check the matching game asset on main as well.
   await Promise.allSettled([`./${game.file}`, RAW_DATASET_URL].map(async (file) => {
@@ -762,6 +851,135 @@ async function followPublishedSnapshot() {
   } catch { /* A check failure does not invalidate the visible snapshot. */ }
 }
 
+async function pollWorkflowRunAndHydrate({ requestId, token = '', prevIds, prevFetchedMs, started }) {
+  const liveBase = getLiveApiBase();
+  let matchedRun = null;
+  for (let attempt = 0; attempt < 42; attempt++) {
+    await sleep(3500);
+    let runs = [];
+    if (liveBase && !token) {
+      const runsRes = await fetchJsonWithTimeout(`${liveBase}/api/runs?t=${Date.now()}`, { cache: 'no-store' }, 10000);
+      runs = runsRes.json?.workflow_runs || [];
+    } else {
+      const headers = { Accept: 'application/vnd.github+json' };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const runsRes = await fetchJsonWithTimeout(
+        `${WORKFLOW_RUNS_API}&t=${Date.now()}`,
+        { headers, cache: 'no-store' },
+        10000
+      );
+      runs = runsRes.json?.workflow_runs || [];
+    }
+    matchedRun =
+      runs.find((r) => r.event === 'workflow_dispatch' && r.display_title === `Refresh ${gameId} ${requestId}`) ||
+      matchedRun;
+
+    if (!matchedRun) {
+      $('refreshBtnText').textContent = '等待云端启动…';
+      continue;
+    }
+    if (matchedRun.status === 'queued') {
+      $('refreshBtnText').textContent = '云端排队中…';
+    } else if (matchedRun.status === 'in_progress') {
+      $('refreshBtnText').textContent = '云端抓取中…';
+    } else if (matchedRun.status === 'completed') {
+      break;
+    }
+  }
+
+  if (!matchedRun || matchedRun.status !== 'completed') {
+    throw new Error('本页尚未确认云端任务完成。请在 GitHub Actions 核对状态；页面会继续检查已发布快照，无需重复提交');
+  }
+
+  $('refreshBtnText').textContent = '拉取最新数据…';
+  let latest = null;
+  for (let i = 0; i < 4; i++) {
+    const res = await fetchLatestCloudDataset();
+    latest = res.data;
+    if (getSnapshotTimeMs(latest) > prevFetchedMs) break;
+    await sleep(2500);
+  }
+  if (latest) {
+    hydrateDataset(latest);
+    writeCachedLiveDataset(latest);
+    if (matchedRun.conclusion !== 'success') {
+      throw new Error(`云端任务状态：${matchedRun.conclusion}。已读取当前可用快照，请检查来源状态或任务日志`);
+    }
+    if (getSnapshotTimeMs(latest) <= prevFetchedMs) {
+      showToast('云端任务已结束，但尚未读到更新的快照；保留当前记录并继续检查。', 'info');
+      return;
+    }
+    const addedCount = latest.posts.filter((p) => !prevIds.has(p.id)).length;
+    const partial = ['partial', 'unavailable'].includes(latest.meta.coverage) || latest.meta.sourceStatus?.some((s) => !s.ok);
+    showToast(
+      `《${game.name}》${partial ? '更新了采集状态，来源未完整覆盖' : '已取得新快照'}：收录 ${latest.posts.length} 条（新增 ${addedCount} 条），耗时 ${((Date.now() - started) / 1000).toFixed(1)}s`,
+      partial ? 'info' : 'success'
+    );
+  }
+}
+
+async function syncPublishedSnapshotFallback({ prevIds, prevFetchedMs, workerBlocked = false }) {
+  $('refreshBtnText').textContent = '同步云端快照…';
+  const { data: latest } = await fetchLatestCloudDataset();
+  if (state.dataset && getSnapshotTimeMs(latest) < getSnapshotTimeMs(state.dataset)) {
+    showToast(
+      workerBlocked
+        ? '当前网络无法直连实时接口（*.workers.dev），且云端快照较旧，已保留当前数据。'
+        : '可访问的快照较旧，保留当前数据。',
+      'info'
+    );
+    return;
+  }
+  hydrateDataset(latest);
+  const addedCount = latest.posts.filter((p) => !prevIds.has(p.id)).length;
+  const newestMs = getSnapshotTimeMs(latest);
+
+  if (addedCount > 0 || newestMs > prevFetchedMs) {
+    showToast(
+      workerBlocked
+        ? `实时接口在当前网络不可直连，已自动同步最新云端快照：收录 ${latest.posts.length} 条，新增 ${addedCount} 条。`
+        : `已同步《${game.name}》已发布快照：收录 ${latest.posts.length} 条，新增 ${addedCount} 条。`,
+      'success'
+    );
+  } else {
+    showToast(
+      workerBlocked
+        ? `当前网络无法直连 *.workers.dev，已核对云端快照（共 ${latest.posts.length} 条，已是最新）。国内无代理直连实时采集可在右上角⚙填入 GitHub Token 或为 Worker 绑定自定义域名。`
+        : `没有更新的已发布快照（已收录 ${latest.posts.length} 条）。本次仅同步快照，未触发采集。`,
+      'info'
+    );
+  }
+}
+
+async function dispatchViaUserToken({ token, prevIds, prevFetchedMs, started }) {
+  $('refreshBtnText').textContent = '触发云端抓取…';
+  const requestId = crypto.randomUUID();
+  const dispatchRes = await fetchJsonWithTimeout(
+    WORKFLOW_DISPATCH_API,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ ref: GH_BRANCH, inputs: { game: gameId, request_id: requestId } }),
+    },
+    12000
+  );
+
+  if (!dispatchRes.ok) {
+    if (dispatchRes.status === 401 || dispatchRes.status === 403) {
+      openSyncModal();
+      throw new Error('GitHub Token 无效或缺少 Actions 写入权限，请重新检查设置');
+    }
+    throw new Error(`触发云端任务失败（HTTP ${dispatchRes.status}）`);
+  }
+
+  showToast('已向 GitHub 云端派发实时抓取任务，正在等待完成…', 'info');
+  await pollWorkflowRunAndHydrate({ requestId, token, prevIds, prevFetchedMs, started });
+}
+
 async function triggerRealtimeRefresh() {
   const btn = $('refreshBtn');
   const dot = $('statusDot');
@@ -771,116 +989,64 @@ async function triggerRealtimeRefresh() {
   const started = Date.now();
   const prevIds = new Set((state.dataset?.posts || []).map((p) => p.id));
   const prevFetchedMs = getSnapshotTimeMs(state.dataset);
+  const liveBase = getLiveApiBase();
   const token = getSavedGhToken();
 
   try {
-    if (token) {
-      $('refreshBtnText').textContent = '触发云端抓取…';
-      const requestId = crypto.randomUUID();
-      const dispatchRes = await fetchJsonWithTimeout(
-        WORKFLOW_DISPATCH_API,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ ref: GH_BRANCH, inputs: { game: gameId, request_id: requestId } }),
-        },
-        12000
-      );
-
-      if (!dispatchRes.ok) {
-        if (dispatchRes.status === 401 || dispatchRes.status === 403) {
-          openSyncModal();
-          throw new Error('GitHub Token 无效或缺少 Actions 写入权限，请重新检查设置');
-        }
-        throw new Error(`触发云端任务失败（HTTP ${dispatchRes.status}）`);
-      }
-
-      showToast('已向 GitHub 云端派发实时抓取任务，正在等待完成…', 'info');
-
-      let matchedRun = null;
-      for (let attempt = 0; attempt < 42; attempt++) {
-        await sleep(3500);
-        const runsRes = await fetchJsonWithTimeout(
-          `${WORKFLOW_RUNS_API}&t=${Date.now()}`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              Accept: 'application/vnd.github+json',
-            },
-            cache: 'no-store',
-          },
-          10000
+    if (liveBase) {
+      $('refreshBtnText').textContent = '实时采集最新动态…';
+      let liveRes = null;
+      let networkError = false;
+      try {
+        liveRes = await fetchJsonWithTimeout(
+          `${liveBase}/api/refresh?t=${Date.now()}`,
+          { method: 'POST', cache: 'no-store' },
+          15000
         );
-        const runs = runsRes.json?.workflow_runs || [];
-        matchedRun =
-          runs.find((r) => r.event === 'workflow_dispatch' && r.display_title === `Refresh ${gameId} ${requestId}`) ||
-          matchedRun;
-
-        if (!matchedRun) {
-          $('refreshBtnText').textContent = '等待云端启动…';
-          continue;
-        }
-        if (matchedRun.status === 'queued') {
-          $('refreshBtnText').textContent = '云端排队中…';
-        } else if (matchedRun.status === 'in_progress') {
-          $('refreshBtnText').textContent = '云端抓取中…';
-        } else if (matchedRun.status === 'completed') {
-          break;
-        }
+      } catch {
+        networkError = true;
       }
 
-      if (!matchedRun || matchedRun.status !== 'completed') {
-        throw new Error('本页尚未确认云端任务完成。请在 GitHub Actions 核对状态；页面会继续检查已发布快照，无需重复提交');
-      }
-
-      $('refreshBtnText').textContent = '拉取最新数据…';
-      let latest = null;
-      for (let i = 0; i < 4; i++) {
-        const res = await fetchLatestCloudDataset();
-        latest = res.data;
-        if (getSnapshotTimeMs(latest) > prevFetchedMs) break;
-        await sleep(2500);
-      }
-      if (latest) {
-        hydrateDataset(latest);
-        if (matchedRun.conclusion !== 'success') throw new Error(`云端任务状态：${matchedRun.conclusion}。已读取当前可用快照，请检查来源状态或任务日志`);
-        if (getSnapshotTimeMs(latest) <= prevFetchedMs) {
-          showToast('云端任务已结束，但尚未读到更新的快照；保留当前记录并继续检查。', 'info');
+      if (!networkError && liveRes) {
+        const payload = liveRes.json;
+        if (liveRes.ok && payload?.ok && payload.mode === 'workflow_dispatched' && payload.requestId) {
+          showToast('实时源已自动切换至云端深度采集通道，正在等待完成…', 'info');
+          await pollWorkflowRunAndHydrate({ requestId: payload.requestId, prevIds, prevFetchedMs, started });
           return;
         }
-        const addedCount = latest.posts.filter((p) => !prevIds.has(p.id)).length;
-        const partial = ['partial', 'unavailable'].includes(latest.meta.coverage) || latest.meta.sourceStatus?.some((s) => !s.ok);
-        showToast(
-          `《${game.name}》${partial ? '更新了采集状态，来源未完整覆盖' : '已取得新快照'}：收录 ${latest.posts.length} 条（新增 ${addedCount} 条），耗时 ${((Date.now() - started) / 1000).toFixed(1)}s`,
-          partial ? 'info' : 'success'
-        );
+        if (liveRes.ok && payload?.ok && isValidDataset(payload.dataset)) {
+          hydrateDataset(payload.dataset);
+          writeCachedLiveDataset(payload.dataset);
+          const addedCount = payload.dataset.posts.filter((p) => !prevIds.has(p.id)).length;
+          const sec = ((Date.now() - started) / 1000).toFixed(1);
+          if (payload.mode === 'cached') {
+            showToast(`刚刚已实时刷新过：当前共收录 ${payload.dataset.posts.length} 条官方动态（${sec}s）`, 'info');
+          } else if (addedCount > 0) {
+            showToast(`实时更新完成：共收录 ${payload.dataset.posts.length} 条（新增 ${addedCount} 条），耗时 ${sec}s`, 'success');
+          } else {
+            showToast(`实时采集完成：当前已是最新（共 ${payload.dataset.posts.length} 条），耗时 ${sec}s`, 'success');
+          }
+          return;
+        }
+        if (token) {
+          showToast('实时接口暂不可用，正在通过备用 GitHub 通道触发采集…', 'info');
+          await dispatchViaUserToken({ token, prevIds, prevFetchedMs, started });
+          return;
+        }
+        throw new Error(payload?.error || `实时接口返回异常（HTTP ${liveRes.status}）`);
       }
-    } else {
-      $('refreshBtnText').textContent = '读取快照中…';
-      const { data: latest } = await fetchLatestCloudDataset();
-      if (state.dataset && getSnapshotTimeMs(latest) < getSnapshotTimeMs(state.dataset)) {
-        showToast('可访问的快照较旧，保留当前数据。', 'info');
+
+      // Worker unreachable from current network (e.g., mainland direct access to *.workers.dev)
+      if (token) {
+        showToast('当前网络无法直连实时接口，自动切换为 GitHub Actions 实时采集…', 'info');
+        await dispatchViaUserToken({ token, prevIds, prevFetchedMs, started });
         return;
       }
-      hydrateDataset(latest);
-      const addedCount = latest.posts.filter((p) => !prevIds.has(p.id)).length;
-      const newestMs = getSnapshotTimeMs(latest);
-
-      if (addedCount > 0 || newestMs > prevFetchedMs) {
-        showToast(
-          `已同步《${game.name}》已发布快照：收录 ${latest.posts.length} 条，新增 ${addedCount} 条。`,
-          'success'
-        );
-      } else {
-        showToast(
-          `没有更新的已发布快照（已收录 ${latest.posts.length} 条）。本次仅同步快照，未触发采集。`,
-          'info'
-        );
-      }
+      await syncPublishedSnapshotFallback({ prevIds, prevFetchedMs, workerBlocked: true });
+    } else if (token) {
+      await dispatchViaUserToken({ token, prevIds, prevFetchedMs, started });
+    } else {
+      await syncPublishedSnapshotFallback({ prevIds, prevFetchedMs, workerBlocked: false });
     }
   } catch (err) {
     showToast(`实时更新失败：${err.message}`, 'error');
@@ -936,19 +1102,23 @@ function bindEvents() {
   $('syncModalCloseBtn').addEventListener('click', closeSyncModal);
   $('syncModalBackdrop').addEventListener('click', closeSyncModal);
   $('saveTokenBtn').addEventListener('click', () => {
-    const val = $('ghTokenInput').value.trim();
-    if (!val) {
-      showToast('请先输入 GitHub Fine-grained Token，或点击「清除 Token」切换回自动同步模式', 'error');
+    const workerRaw = $('workerUrlInput')?.value?.trim() || '';
+    const tokenVal = $('ghTokenInput').value.trim();
+    if (workerRaw && !normalizeBaseUrl(workerRaw)) {
+      showToast('Worker 地址格式不正确，请输入完整的 https://... 地址', 'error');
       return;
     }
-    setSavedGhToken(val);
+    setSavedWorkerUrl(workerRaw);
+    setSavedGhToken(tokenVal);
     closeSyncModal();
-    showToast('已启用即时采集。点击「立即采集」将触发当前游戏的云端任务。', 'success');
+    showToast('云端更新设置已保存。点击「立即更新」即可直接触发实时采集。', 'success');
   });
   $('clearTokenBtn').addEventListener('click', () => {
+    setSavedWorkerUrl('');
     setSavedGhToken('');
+    if ($('workerUrlInput')) $('workerUrlInput').value = '';
     $('ghTokenInput').value = '';
-    showToast('已清除本地 Token，切换为云端每小时自动同步模式。', 'info');
+    showToast('已恢复默认更新设置。', 'info');
   });
 
   // Tabs

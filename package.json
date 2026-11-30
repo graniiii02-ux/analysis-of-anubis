@@ -1,11 +1,11 @@
 {
-  "name": "yihuan-social-analytics-pages",
-  "version": "1.1.0",
+  "name": "analysis-of-anubis",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
-  "description": "异环与明日方舟：终末地的官方社媒时间线与内容分析",
+  "description": "二游官方内容分析台（Analysis of Anubis）— 官方社媒实时监测与宣发策略分析",
   "scripts": {
-    "refresh": "node scripts/refresh-dataset.mjs",
+    "refresh": "node scripts/refresh-dataset.mjs yihuan",
     "test": "node --test tests/*.mjs"
   }
 }

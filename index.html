@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>游戏官方社媒 · 宣发分析台</title>
-  <link rel="stylesheet" href="./styles.css?v=multi-game-1" />
+  <title>二游官方内容分析台</title>
+  <link rel="stylesheet" href="./styles.css?v=anubis-1" />
 </head>
 <body>
   <header class="topbar">
@@ -19,16 +19,16 @@
         </div>
         <div>
           <div class="brand-title-row">
-            <h1 id="gameHeading">官方内容分析台</h1>
-            <span class="version-pill" id="periodLabel">监测档案</span>
+            <h1 id="gameHeading">二游官方内容分析台</h1>
+            <span class="version-pill" id="periodLabel">异环 · 监测档案</span>
           </div>
-          <p class="brand-sub">官方发布档案 · 时间线、物料配置与宣发分析</p>
+          <p class="brand-sub">Analysis of Anubis · 官方社媒发布档案、物料配置与宣发策略分析</p>
         </div>
       </div>
 
       <div class="topbar-actions">
         <div class="sync-meta" id="syncMeta">
-          <span class="status-dot" id="statusDot"></span>
+          <span class="status-dot" id="statusDot" aria-hidden="true"></span>
           <span id="lastUpdatedText">正在加载数据…</span>
         </div>
         <button type="button" class="btn btn-secondary" id="exportCsvBtn" title="导出当前筛选结果为飞书兼容 CSV">
@@ -39,15 +39,15 @@
           </svg>
           <span>导出 CSV</span>
         </button>
-        <button type="button" class="btn btn-primary" id="refreshBtn" title="同步 GitHub 云端最新数据；配置本地 Token 后可一键触发即时爬取">
+        <button type="button" class="btn btn-primary" id="refreshBtn" title="点击直接通过云端实时接口抓取最新官方动态">
           <svg class="refresh-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="23 4 23 10 17 10" />
             <polyline points="1 20 1 14 7 14" />
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
           </svg>
-          <span id="refreshBtnText">同步最新快照</span>
+          <span id="refreshBtnText">立即更新</span>
         </button>
-        <button type="button" class="icon-btn sync-config-btn" id="syncConfigBtn" title="云端更新状态与即时触发设置" aria-label="云端更新设置">
+        <button type="button" class="icon-btn sync-config-btn" id="syncConfigBtn" title="实时更新状态与云端接口设置" aria-label="实时更新设置">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3" />
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
@@ -62,8 +62,7 @@
   <main class="container">
     <nav class="game-switch" aria-label="选择监测游戏">
       <span class="game-switch-label">监测游戏</span>
-      <a href="?game=yihuan" data-game="yihuan">异环</a>
-      <a href="?game=endfield" data-game="endfield">明日方舟：终末地</a>
+      <a href="?game=yihuan" data-game="yihuan" aria-current="page">异环</a>
     </nav>
     <div id="coverageNotice" class="coverage-notice" role="status" hidden></div>
     <!-- KPI Summary Row -->
@@ -234,7 +233,7 @@
     <div class="modal-header">
       <div>
         <h3 id="syncModalTitle">云端实时更新设置</h3>
-        <p class="modal-sub">GitHub Actions 按小时采集。浏览者可随时同步已发布快照；有仓库权限时可单独采集当前游戏。</p>
+        <p class="modal-sub">点击顶部「立即更新」即可直接通过 Cloudflare Worker 实时采集官方最新动态，无需登录或配置；同时保留 GitHub Actions 每小时定时同步。</p>
       </div>
       <button type="button" class="icon-btn" id="syncModalCloseBtn" aria-label="关闭设置">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -247,16 +246,31 @@
       <div class="sync-status-card" id="cloudRunStatusBox">
         <div class="sync-status-row">
           <span class="sync-status-label">当前更新模式</span>
-          <span class="sync-mode-pill" id="syncModeBadge">云端每小时自动同步</span>
+          <span class="sync-mode-pill" id="syncModeBadge">Cloudflare 实时直抓</span>
         </div>
         <div class="sync-status-row">
-          <span class="sync-status-label">最近仓库任务（所有游戏）</span>
+          <span class="sync-status-label">实时接口状态</span>
+          <span class="sync-status-val" id="workerHealthText">查询中…</span>
+        </div>
+        <div class="sync-status-row">
+          <span class="sync-status-label">最近定时任务</span>
           <span class="sync-status-val" id="cloudRunStatusText">查询中…</span>
         </div>
       </div>
 
       <div class="modal-field">
-        <label for="ghTokenInput">GitHub Fine-grained Token（可选 · 仅保存于当前浏览器本地）</label>
+        <label for="workerUrlInput">Cloudflare Worker 实时更新接口（高级自定义，留空使用内置地址）</label>
+        <input
+          type="url"
+          id="workerUrlInput"
+          class="modal-input"
+          placeholder="https://analysis-of-anubis-api.xxx.workers.dev"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="modal-field">
+        <label for="ghTokenInput">GitHub Fine-grained Token（可选备用 · 仅保存于当前浏览器本地）</label>
         <input
           type="password"
           id="ghTokenInput"
@@ -265,25 +279,25 @@
           autocomplete="off"
         />
         <p class="modal-hint">
-          不填即可同步已发布快照。启用后，「立即采集」会向 GitHub 提交当前游戏的抓取任务。Token 仅保存在此浏览器，并仅发送给 GitHub API；也可不保存，直接到下方 GitHub 页面手动触发。
+          通常无需填写：内置 Cloudflare Worker 已支持全员零配置一键实时更新。仅在 Worker 离线时作为备用触发通道使用。
         </p>
       </div>
 
       <div class="modal-actions">
         <a
           class="btn btn-secondary"
-          href="https://github.com/graniiii02-ux/yihuan-social-analytics/actions/workflows/refresh-data.yml"
+          href="https://github.com/graniiii02-ux/analysis-of-anubis/actions/workflows/refresh-data.yml"
           target="_blank"
           rel="noopener noreferrer"
-        >去 GitHub 手动触发</a>
+        >查看 GitHub Actions</a>
         <div class="modal-actions-right">
-          <button type="button" class="btn btn-secondary" id="clearTokenBtn">清除 Token</button>
-          <button type="button" class="btn btn-primary" id="saveTokenBtn">保存并启用即时抓取</button>
+          <button type="button" class="btn btn-secondary" id="clearTokenBtn">恢复默认</button>
+          <button type="button" class="btn btn-primary" id="saveTokenBtn">保存设置</button>
         </div>
       </div>
     </div>
   </section>
 
-  <script src="./app.js?v=multi-game-1"></script>
+  <script src="./app.js?v=anubis-1"></script>
 </body>
 </html>
