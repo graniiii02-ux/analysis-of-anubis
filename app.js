@@ -17,10 +17,17 @@ const STAGE_COLORS = {
   'stage-4': '#1f7a4d',
 };
 
+const GAMES = {
+  yihuan: { name: '异环', file: 'data/dataset.json', start: '2026-11-01', end: '' },
+  endfield: { name: '明日方舟：终末地', file: 'data/endfield.json', start: '2026-11-01', end: '2026-11-30' },
+};
+// A game is a separate navigable view. Back/forward, shared links and in-flight requests stay isolated.
+const gameId = new URLSearchParams(location.search).get('game') === 'endfield' ? 'endfield' : 'yihuan';
+const game = GAMES[gameId];
 const state = {
   dataset: null,
-  startDate: '2026-11-01',
-  endDate: '',
+  startDate: game.start,
+  endDate: game.end,
   quickRange: 'all',
   selectedTypes: new Set(),
   character: '',
@@ -44,6 +51,13 @@ function formatNum(n) {
   const num = Number(n || 0);
   if (num >= 10000) return `${(num / 10000).toFixed(1)}万`;
   return num.toLocaleString('zh-CN');
+}
+
+function safeWebLink(value) {
+  try {
+    const url = new URL(value);
+    return ['https:', 'http:'].includes(url.protocol) ? esc(url.href) : '';
+  } catch { return ''; }
 }
 
 function formatBeijingIso(iso) {
@@ -81,7 +95,7 @@ function getFilteredPosts() {
     if (state.selectedTypes.size > 0 && !state.selectedTypes.has(p.contentType)) return false;
     if (state.character && !(p.characters || []).includes(state.character)) return false;
     if (q) {
-      const hay = `${p.title} ${p.remark} ${p.analysis} ${p.body} ${(p.topics || []).join(' ')} ${p.contentType} ${p.stage?.name || ''}`.toLowerCase();
+      const hay = `${p.title} ${p.remark} ${p.analysis} ${p.body} ${(p.topics || []).join(' ')} ${(p.characters || []).join(' ')} ${p.contentType} ${p.stage?.name || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -105,23 +119,35 @@ function renderTypePill(type) {
 function renderTopMeta() {
   const meta = state.dataset?.meta;
   if (!meta) return;
-  $('lastUpdatedText').textContent = `上次更新：${formatBeijingIso(meta.fetchedAt)}`;
+  $('periodLabel').textContent = game.end ? '2026 年 11 月' : meta.versionFocus || '2026-11-01 起';
+  $('lastUpdatedText').textContent = meta.fetchedAt ? `上次采集：${formatBeijingIso(meta.fetchedAt)}` : '尚无成功采集时间';
   const badgesHtml = (meta.sourceStatus || [])
-    .map((s) => `<span class="source-badge ${s.ok ? 'ok' : ''}" title="${esc(s.detail)}">${esc(s.name.split(' ')[0])} · ${s.ok ? s.detail : '异常'}</span>`)
+    .map((s) => {
+      const short = s.name.split(' (')[0];
+      const link = safeWebLink(s.url);
+      const name = link ? `<a href="${link}" target="_blank" rel="noopener noreferrer">${esc(short)} ↗</a>` : esc(short);
+      const partial = s.status === 'partial';
+      return `<span class="source-badge ${s.ok && !partial ? 'ok' : ''}" title="${esc(s.detail)}">${name} · ${esc(partial ? '部分覆盖' : s.ok ? s.detail : '未成功')}</span>`;
+    })
     .join('');
   $('sourceBadges').innerHTML = badgesHtml;
+  const degraded = ['partial', 'unavailable'].includes(meta.coverage) || (meta.sourceStatus || []).some((s) => !s.ok);
+  $('statusDot').classList.toggle('caution', degraded);
+  const notice = $('coverageNotice');
+  notice.hidden = !degraded;
+  const detail = (meta.sourceStatus || []).filter((s) => !s.ok || s.status === 'partial').map((s) => `${s.name.split(' (')[0]}：${s.detail || '未取得完整结果'}`).join('；');
+  notice.textContent = degraded ? `${meta.coverage === 'unavailable' ? '本次采集未取得有效结果' : '数据仅部分覆盖'}。下列统计只代表已收录记录，未收录不代表官方未发布。${detail}${meta.lastAttemptAt ? ` · 最近尝试 ${formatBeijingIso(meta.lastAttemptAt)}（北京时间）` : ''}` : '';
 }
 
 function renderKpis(filtered) {
   const posts = state.dataset?.posts || [];
-  const meta = state.dataset?.meta || {};
   $('kpiTotal').textContent = String(posts.length);
   $('kpiTotalFoot').textContent = `当前筛选显示 ${filtered.length} 条（占 ${posts.length ? Math.round((filtered.length / posts.length) * 100) : 0}%）`;
 
-  const videoViews = filtered.reduce((acc, p) => acc + (p.mediaType === 'video' ? p.metrics?.views || 0 : 0), 0);
-  const videoCount = filtered.filter((p) => p.mediaType === 'video').length;
-  $('kpiViews').textContent = formatNum(videoViews || meta.totalVideoViews || 0);
-  $('kpiViewsFoot').textContent = `当前筛选含 ${videoCount} 支官方视频（PV/EP/实机/短片）`;
+  const videos = filtered.filter((p) => p.mediaType === 'video');
+  const measured = videos.filter((p) => Number.isFinite(p.metrics?.views));
+  $('kpiViews').textContent = measured.length ? formatNum(measured.reduce((acc, p) => acc + p.metrics.views, 0)) : '—';
+  $('kpiViewsFoot').textContent = `当前筛选含 ${videos.length} 支视频，${measured.length} 支有播放量数据`;
 
   const counts = {};
   for (const p of filtered) counts[p.contentType] = (counts[p.contentType] || 0) + 1;
@@ -134,11 +160,8 @@ function renderKpis(filtered) {
     $('kpiTopTypeFoot').textContent = '暂无匹配数据';
   }
 
-  const firstDate = filtered[0]?.date || posts[0]?.date || '2026-11-01';
-  const lastDate = filtered[filtered.length - 1]?.date || posts[posts.length - 1]?.date || '';
-  const minD = firstDate <= lastDate ? firstDate : lastDate;
-  const maxD = firstDate <= lastDate ? lastDate : firstDate;
-  $('kpiDateSpan').textContent = minD && maxD ? `${minD.slice(5)} ~ ${maxD.slice(5)}` : '2026-11-01 起';
+  const upper = state.endDate || posts.reduce((d, p) => p.date > d ? p.date : d, '');
+  $('kpiDateSpan').textContent = `${(state.startDate || game.start).slice(5)}${upper ? ` ~ ${upper.slice(5)}` : ' 起'}`;
 }
 
 function renderOverview() {
@@ -158,9 +181,9 @@ function renderOverview() {
   $('topicsList').innerHTML = (ov.topTopics || [])
     .map(
       (t) =>
-        `<button type="button" class="topic-chip" data-topic="${esc(t.tag)}">${esc(t.tag)} <span class="chip-count">${t.count}</span></button>`
+        `<button type="button" class="topic-chip" data-topic="${esc(t.tag)}">${esc(t.tag)} <span class="chip-count">${esc(t.count)}</span></button>`
     )
-    .join('');
+    .join('') || '<span class="sop-miss">收录记录中暂无可提取的话题</span>';
 
   $('topicsList').querySelectorAll('.topic-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -214,15 +237,15 @@ function renderCharts(filtered) {
     const isSelected = state.startDate === d.date && state.endDate === d.date;
     const opacity = isSelected ? 1 : 0.86;
     const tip = `${d.date}（${d.count}条）&#10;${d.titles.slice(0, 4).join(' / ')}`;
-    svg += `<g class="day-bar" data-date="${d.date}" style="cursor:pointer">
+    svg += `<g class="day-bar" data-date="${esc(d.date)}" style="cursor:pointer">
       <title>${esc(tip)}</title>
       <rect x="${x}" y="${y}" width="${barW}" height="${Math.max(3, bh)}" rx="3" fill="${color}" opacity="${opacity}" />
       <text x="${x + barW / 2}" y="${y - 4}" text-anchor="middle" font-size="10" font-weight="600" fill="#1c1917">${d.count}</text>
-      <text x="${x + barW / 2}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#57534e">${d.date.slice(5)}</text>
+      <text x="${x + barW / 2}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#57534e">${esc(d.date.slice(5))}</text>
     </g>`;
   });
   svg += `</svg>`;
-  $('dailyChart').innerHTML = svg;
+  $('dailyChart').innerHTML = days.length ? svg : '<p class="sop-miss">该快照暂无可绘制的发布记录。</p>';
 
   $('dailyChart').querySelectorAll('.day-bar').forEach((g) => {
     g.addEventListener('click', () => {
@@ -275,12 +298,15 @@ function renderCharts(filtered) {
 
 function renderSopMatrix() {
   const sop = state.dataset?.characterSopMatrix;
-  if (!sop) return;
-  $('sopNote').textContent = sop.templateNote;
-  const targets = sop.targets || [];
-  let html = `<thead><tr><th>五星角色物料 SOP 项</th>`;
+  const targets = sop?.targets || [];
+  $('sopNote').textContent = sop?.templateNote || '从已收录原文对照角色物料配置。';
+  if (!targets.length || !sop?.rows?.length) {
+    $('sopTable').innerHTML = '<tbody><tr><td>当前样本不足以建立角色物料对照表。</td></tr></tbody>';
+    return;
+  }
+  let html = `<thead><tr><th>角色物料 SOP 项</th>`;
   for (const t of targets) {
-    html += `<th>${esc(t.name)} <span style="font-weight:400;color:#78716c">(${esc(t.period)})</span></th>`;
+    html += `<th>${esc(t.name)} ${t.period ? `<span class="sop-miss">(${esc(t.period)})</span>` : ''}</th>`;
   }
   html += `</tr></thead><tbody>`;
   for (const row of sop.rows || []) {
@@ -288,9 +314,9 @@ function renderSopMatrix() {
     for (const t of targets) {
       const cell = row.cells[t.name];
       if (cell?.hit) {
-        html += `<td><a class="sop-hit" href="${esc(cell.url)}" target="_blank" rel="noopener noreferrer">✓ ${esc(cell.date)} · ${esc(cell.title.slice(0, 22))}</a></td>`;
+        html += `<td><a class="sop-hit" href="${safeWebLink(cell.url)}" target="_blank" rel="noopener noreferrer">✓ ${esc(cell.date)} · ${esc(cell.title.slice(0, 22))}</a></td>`;
       } else {
-        html += `<td><span class="sop-miss">— 11月内未命中${t.name === '曳尔沐' && row.key === 'archive2d' ? '（10/30已发）' : ''}</span></td>`;
+        html += `<td><span class="sop-miss">— 样本内未命中${row.key === 'archive2d' && t.note ? `（${esc(t.note)}）` : ''}</span></td>`;
       }
     }
     html += `</tr>`;
@@ -307,7 +333,7 @@ function renderTypeChips() {
   for (const t of types) {
     const active = state.selectedTypes.has(t);
     const dotColor = active ? '#ffffff' : (TYPE_STYLE[t]?.dot || '#78716c');
-    html += `<button type="button" class="chip ${active ? 'active' : ''}" data-type="${esc(t)}"><span class="type-dot" style="background:${dotColor}"></span>${esc(t)} <span class="chip-count">${typeCounts[t]}</span></button>`;
+    html += `<button type="button" class="chip ${active ? 'active' : ''}" data-type="${esc(t)}"><span class="type-dot" style="background:${dotColor}"></span>${esc(t)} <span class="chip-count">${esc(typeCounts[t])}</span></button>`;
   }
   $('typeChips').innerHTML = html;
 
@@ -336,7 +362,7 @@ function renderPostRow(p) {
     <tr data-post-id="${esc(p.id)}">
       <td class="col-time">
         <div class="time-date">${esc(p.date)}</div>
-        <div class="time-clock">${esc(p.time)}</div>
+        <div class="time-clock">${esc(p.time || '仅披露日期')}</div>
         ${state.viewMode === 'flat' ? `<span class="time-stage-tag">${esc(p.stage?.badge || '')}</span>` : ''}
       </td>
       <td class="col-type">${renderTypePill(p.contentType)}</td>
@@ -349,7 +375,7 @@ function renderPostRow(p) {
         <div class="post-analysis">${esc(p.analysis)}</div>
       </td>
       <td class="col-link">
-        <a class="link-btn" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">查看原文 ↗</a>
+        <a class="link-btn" href="${safeWebLink(p.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">查看原文 ↗</a>
         <div class="channel-label">${esc(p.channel)}</div>
       </td>
     </tr>`;
@@ -363,8 +389,8 @@ function renderContent(filtered) {
   if (!filtered.length) {
     container.innerHTML = `
       <div class="empty-state">
-        <h3>没有符合当前筛选条件的社媒记录</h3>
-        <p>可放宽时间段、清空关键词或点击右上角「实时更新」同步官方最新动态。</p>
+        <h3>${total ? '没有符合当前筛选条件的社媒记录' : '该监测期尚未收录可展示的官方记录'}</h3>
+        <p>${total ? '可调整时间段、清空关键词或重置筛选。' : '尚无可分析的样本，请查看来源状态，或使用右上角的同步按钮检查最新快照。'}</p>
       </div>`;
     return;
   }
@@ -399,12 +425,12 @@ function renderContent(filtered) {
       if (!groups.has(sid)) groups.set(sid, []);
       groups.get(sid).push(p);
     }
-    const stageOrder = state.sort === 'desc' ? [...groups.keys()].reverse() : [...groups.keys()];
+    const stageOrder = [...groups.keys()];
 
     container.innerHTML = stageOrder
       .map((sid) => {
         const list = groups.get(sid);
-        const sum = summaryMap.get(sid) || list[0].stage;
+        const sum = summaryMap.get(sid) || list[0].stage || { name: '未分组' };
         const hlHtml = (sum.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('');
         return `
         <article class="stage-block">
@@ -415,7 +441,7 @@ function renderContent(filtered) {
                 <h2>${esc(sum.name)}</h2>
                 <span class="stage-range">${esc(sum.range || '')}</span>
               </div>
-              <div class="stage-stats">本阶段筛选命中 <strong>${list.length}</strong> 条${sum.totalViews ? ` · 累计视频播放 ${formatNum(sum.totalViews)}` : ''}</div>
+              <div class="stage-stats">本阶段筛选命中 <strong>${list.length}</strong> 条${sum.totalViews ? ` · 阶段全量视频播放 ${formatNum(sum.totalViews)}` : ''}</div>
             </div>
             ${sum.summary ? `<p class="stage-summary-text">${esc(sum.summary)}</p>` : ''}
             ${hlHtml ? `<ul class="stage-highlights">${hlHtml}</ul>` : ''}
@@ -447,13 +473,13 @@ function openDrawer(post) {
     <span style="font-size:12px;color:#78716c;font-variant-numeric:tabular-nums">${esc(post.dateTime)}</span>`;
 
   const metricsParts = [];
-  if (post.metrics?.views) metricsParts.push(`播放/阅读：${formatNum(post.metrics.views)}`);
-  if (post.metrics?.comments) metricsParts.push(`评论：${formatNum(post.metrics.comments)}`);
-  if (post.metrics?.likes) metricsParts.push(`点赞：${formatNum(post.metrics.likes)}`);
+  if (Number.isFinite(post.metrics?.views)) metricsParts.push(`播放/阅读：${formatNum(post.metrics.views)}`);
+  if (Number.isFinite(post.metrics?.comments)) metricsParts.push(`评论：${formatNum(post.metrics.comments)}`);
+  if (Number.isFinite(post.metrics?.likes)) metricsParts.push(`点赞：${formatNum(post.metrics.likes)}`);
   if (post.metrics?.duration) metricsParts.push(`时长：${post.metrics.duration}`);
 
   const altLinks = (post.altUrls || [])
-    .map((a) => `<a class="link-btn" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.channel)} ↗</a>`)
+    .map((a) => `<a class="link-btn" href="${safeWebLink(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.channel)} ↗</a>`)
     .join('');
 
   $('drawerBody').innerHTML = `
@@ -464,10 +490,10 @@ function openDrawer(post) {
     </div>
     <div class="drawer-section">
       <h4>备注与数据表现</h4>
-      <p>${esc(post.remark || '—')}${metricsParts.length ? '\n' + metricsParts.join(' · ') : ''}</p>
+      <p>${esc(post.remark || '—')}${metricsParts.length ? '\n' + esc(metricsParts.join(' · ')) : ''}</p>
     </div>
     <div class="drawer-section">
-      <h4>官方原文摘录</h4>
+      <h4>${gameId === 'endfield' ? '收录内容（原文摘录或核验摘要）' : '官方原文摘录'}</h4>
       <p>${esc(post.body || post.title)}</p>
     </div>
     ${
@@ -476,7 +502,7 @@ function openDrawer(post) {
         : ''
     }
     <div class="drawer-links">
-      <a class="btn btn-primary" href="${esc(post.url)}" target="_blank" rel="noopener noreferrer">前往原文（${esc(post.channel)}）↗</a>
+      <a class="btn btn-primary" href="${safeWebLink(post.url)}" target="_blank" rel="noopener noreferrer">前往原文（${esc(post.channel)}）↗</a>
       ${altLinks}
     </div>`;
 
@@ -497,29 +523,44 @@ function updateQuickRangeChips() {
   });
 }
 
+function boundsForStage(s) {
+  if (s.startDate && s.endDate) return [s.startDate, s.endDate];
+  const dates = String(s.range || '').match(/\d{2}\/\d{2}/g);
+  if (dates?.length === 2) return dates.map((d) => `${game.start.slice(0, 4)}-${d.replace('/', '-')}`);
+  const days = (state.dataset?.posts || []).filter((p) => p.stage?.id === s.id).map((p) => p.date).sort();
+  return days.length ? [days[0], days[days.length - 1]] : [];
+}
+
+function renderFilterOptions() {
+  const stages = (state.dataset.stageSummaries || []).filter((s) => boundsForStage(s).length);
+  const choices = [['all', game.end ? '整月' : '全部'], ...stages.map((s) => [s.id, `${s.badge || s.name} · ${s.range}`]), ['7d', '末 7 天']];
+  $('quickRanges').innerHTML = choices.map(([k, label]) => `<button type="button" class="chip" data-range="${esc(k)}">${esc(label)}</button>`).join('');
+  updateQuickRangeChips();
+  const names = [...new Set(state.dataset.posts.flatMap((p) => p.characters || []))];
+  $('characterSelect').innerHTML = '<option value="">全部角色 / 主题</option>' + names.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  if (!names.includes(state.character)) state.character = '';
+  $('characterSelect').value = state.character;
+  $('characterSelect').disabled = !names.length;
+}
+
 function setQuickRange(key) {
   state.quickRange = key;
   const posts = state.dataset?.posts || [];
-  const maxDate = posts[posts.length - 1]?.date || new Date().toISOString().slice(0, 10);
+  const maxDate = game.end || posts.reduce((d, p) => p.date > d ? p.date : d, game.start);
 
   if (key === 'all') {
-    state.startDate = '2026-11-01';
-    state.endDate = '';
-  } else if (key === 'stage-1') {
-    state.startDate = '2026-11-01';
-    state.endDate = '2026-11-11';
-  } else if (key === 'stage-2') {
-    state.startDate = '2026-11-12';
-    state.endDate = '2026-11-19';
-  } else if (key === 'stage-3') {
-    state.startDate = '2026-11-20';
-    state.endDate = '2026-11-30';
+    state.startDate = game.start;
+    state.endDate = game.end;
   } else if (key === '7d') {
     const endMs = Date.parse(`${maxDate}T00:00:00+08:00`);
     const startMs = endMs - 6 * 24 * 3600 * 1000;
     const startStr = new Date(startMs + 8 * 3600 * 1000).toISOString().slice(0, 10);
-    state.startDate = startStr < '2026-11-01' ? '2026-11-01' : startStr;
+    state.startDate = startStr < game.start ? game.start : startStr;
     state.endDate = maxDate;
+  } else {
+    const stage = state.dataset?.stageSummaries?.find((s) => s.id === key);
+    if (!stage) return;
+    [state.startDate, state.endDate] = boundsForStage(stage);
   }
   $('startDate').value = state.startDate;
   $('endDate').value = state.endDate;
@@ -535,7 +576,10 @@ function renderAllDynamic() {
 }
 
 function hydrateDataset(data) {
+  if (!isValidDataset(data) || (state.dataset && getSnapshotTimeMs(data) < getSnapshotTimeMs(state.dataset))) return;
   state.dataset = data;
+  $('exportCsvBtn').disabled = false;
+  renderFilterOptions();
   renderTopMeta();
   renderOverview();
   renderSopMatrix();
@@ -548,7 +592,7 @@ const GH_REPO = 'yihuan-social-analytics';
 const GH_BRANCH = 'main';
 const GH_WORKFLOW_FILE = 'refresh-data.yml';
 const GH_TOKEN_STORAGE_KEY = 'yihuan_analytics_gh_token';
-const RAW_DATASET_URL = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${GH_BRANCH}/data/dataset.json`;
+const RAW_DATASET_URL = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${GH_BRANCH}/${game.file}`;
 const WORKFLOW_RUNS_API = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW_FILE}/runs?per_page=5`;
 const WORKFLOW_DISPATCH_API = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW_FILE}/dispatches`;
 
@@ -575,11 +619,12 @@ function setSavedGhToken(token) {
 
 function updateSyncModeIndicators() {
   const hasToken = Boolean(getSavedGhToken());
+  if (!$('refreshBtn').disabled) $('refreshBtnText').textContent = hasToken ? '立即采集' : '同步最新快照';
   const cfgBtn = $('syncConfigBtn');
   const badge = $('syncModeBadge');
   if (cfgBtn) cfgBtn.classList.toggle('token-active', hasToken);
   if (badge) {
-    badge.textContent = hasToken ? '站内一键即时抓取（已启用）' : '云端每小时自动同步';
+    badge.textContent = hasToken ? '当前游戏 · 即时采集已启用' : '同步已发布快照';
     badge.classList.toggle('active', hasToken);
   }
 }
@@ -601,18 +646,20 @@ async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 10000) {
 }
 
 function isValidDataset(data) {
-  return Boolean(data && Array.isArray(data.posts));
+  if (!data?.meta || !data.overview || !Array.isArray(data.posts)) return false;
+  const id = data.gameId || data.meta.gameId || (data.meta.game === '《异环》' ? 'yihuan' : '');
+  return id === gameId && data.posts.every((p) => /^\d{4}-\d{2}-\d{2}$/.test(p?.date) && p.date >= game.start && (!game.end || p.date <= game.end));
 }
 
-function getFetchedTimeMs(data) {
-  const ms = Date.parse(data?.meta?.fetchedAt || '');
+function getSnapshotTimeMs(data) {
+  const ms = Date.parse(data?.meta?.lastAttemptAt || data?.meta?.fetchedAt || '');
   return Number.isFinite(ms) ? ms : 0;
 }
 
 async function fetchLatestCloudDataset() {
   const ts = Date.now();
   const [pagesRes, rawRes] = await Promise.allSettled([
-    fetchJsonWithTimeout(`./data/dataset.json?t=${ts}`, { cache: 'no-store' }, 8000),
+    fetchJsonWithTimeout(`./${game.file}?t=${ts}`, { cache: 'no-store' }, 8000),
     fetchJsonWithTimeout(`${RAW_DATASET_URL}?t=${ts}`, { cache: 'no-store' }, 9000),
   ]);
 
@@ -626,7 +673,7 @@ async function fetchLatestCloudDataset() {
   if (!candidates.length) {
     throw new Error('无法拉取云端数据集，请检查网络连接');
   }
-  candidates.sort((a, b) => getFetchedTimeMs(b.data) - getFetchedTimeMs(a.data));
+  candidates.sort((a, b) => getSnapshotTimeMs(b.data) - getSnapshotTimeMs(a.data));
   return candidates[0];
 }
 
@@ -634,7 +681,8 @@ async function fetchLatestWorkflowRun(token = '') {
   const headers = { Accept: 'application/vnd.github+json' };
   if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetchJsonWithTimeout(`${WORKFLOW_RUNS_API}&t=${Date.now()}`, { headers, cache: 'no-store' }, 8000);
-  if (!res.ok || !res.json?.workflow_runs?.length) return null;
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.json?.workflow_runs?.length) return null;
   return res.json.workflow_runs[0];
 }
 
@@ -660,7 +708,7 @@ async function refreshCloudRunStatusDisplay() {
       el.textContent = '尚未运行过定时任务';
       return;
     }
-    el.innerHTML = `<a href="${esc(run.html_url)}" target="_blank" rel="noopener noreferrer">${esc(formatRunStatusLabel(run))}</a>`;
+    el.innerHTML = `<a href="${safeWebLink(run.html_url)}" target="_blank" rel="noopener noreferrer">${esc(formatRunStatusLabel(run))}</a>`;
   } catch {
     el.textContent = '无法连接 GitHub API（不影响本地筛选与导出）';
   }
@@ -680,24 +728,38 @@ function closeSyncModal() {
 }
 
 async function loadInitialData() {
-  updateSyncModeIndicators();
-  try {
-    const res = await fetchJsonWithTimeout(`./data/dataset.json?t=${Date.now()}`, { cache: 'no-store' }, 8000);
-    if (!res.ok || !isValidDataset(res.json)) throw new Error(`HTTP ${res.status}`);
-    hydrateDataset(res.json);
-
-    // Quietly check raw.githubusercontent.com for any newer committed data
-    fetchJsonWithTimeout(`${RAW_DATASET_URL}?t=${Date.now()}`, { cache: 'no-store' }, 6000)
-      .then((rawRes) => {
-        if (rawRes.ok && isValidDataset(rawRes.json) && getFetchedTimeMs(rawRes.json) > getFetchedTimeMs(state.dataset)) {
-          hydrateDataset(rawRes.json);
-        }
-      })
-      .catch(() => {});
-  } catch (err) {
-    $('lastUpdatedText').textContent = '数据加载失败';
-    showToast(`数据加载失败：${err.message}`, 'error');
+  $('gameHeading').textContent = `《${game.name}》官方内容分析台`;
+  document.title = `${game.name} · 官方社媒分析`;
+  document.querySelector(`[data-game="${gameId}"]`).setAttribute('aria-current', 'page');
+  $('periodLabel').textContent = game.end ? '2026 年 11 月' : '2026-11-01 起';
+  $('exportCsvBtn').disabled = true;
+  for (const id of ['startDate', 'endDate']) {
+    $(id).min = game.start;
+    $(id).max = game.end;
   }
+  $('startDate').value = game.start;
+  $('endDate').value = game.end;
+  updateSyncModeIndicators();
+  // Display the local Pages asset immediately. The workflow may have committed a newer
+  // snapshot without a Pages rebuild, so check the matching game asset on main as well.
+  await Promise.allSettled([`./${game.file}`, RAW_DATASET_URL].map(async (file) => {
+    const r = await fetchJsonWithTimeout(`${file}?t=${Date.now()}`, { cache: 'no-store' }, 8000);
+    if (r.ok && isValidDataset(r.json)) hydrateDataset(r.json);
+  }));
+  if (!state.dataset) {
+    $('lastUpdatedText').textContent = '快照未载入';
+    $('coverageNotice').textContent = `未能读取《${game.name}》的有效快照。请检查网络后再同步；不会显示其他游戏的数据。`;
+    $('coverageNotice').hidden = false;
+    $('statusDot').classList.add('caution');
+  }
+}
+
+async function followPublishedSnapshot() {
+  if (document.hidden || $('refreshBtn').disabled) return;
+  try {
+    const { data } = await fetchLatestCloudDataset();
+    if (!state.dataset || getSnapshotTimeMs(data) > getSnapshotTimeMs(state.dataset)) hydrateDataset(data);
+  } catch { /* A check failure does not invalidate the visible snapshot. */ }
 }
 
 async function triggerRealtimeRefresh() {
@@ -708,13 +770,13 @@ async function triggerRealtimeRefresh() {
   dot.classList.add('syncing');
   const started = Date.now();
   const prevIds = new Set((state.dataset?.posts || []).map((p) => p.id));
-  const prevFetchedMs = getFetchedTimeMs(state.dataset);
+  const prevFetchedMs = getSnapshotTimeMs(state.dataset);
   const token = getSavedGhToken();
 
   try {
     if (token) {
       $('refreshBtnText').textContent = '触发云端抓取…';
-      const dispatchStartedMs = Date.now();
+      const requestId = crypto.randomUUID();
       const dispatchRes = await fetchJsonWithTimeout(
         WORKFLOW_DISPATCH_API,
         {
@@ -724,7 +786,7 @@ async function triggerRealtimeRefresh() {
             Accept: 'application/vnd.github+json',
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ ref: GH_BRANCH }),
+          body: JSON.stringify({ ref: GH_BRANCH, inputs: { game: gameId, request_id: requestId } }),
         },
         12000
       );
@@ -755,7 +817,7 @@ async function triggerRealtimeRefresh() {
         );
         const runs = runsRes.json?.workflow_runs || [];
         matchedRun =
-          runs.find((r) => Date.parse(r.created_at) >= dispatchStartedMs - 15000) ||
+          runs.find((r) => r.event === 'workflow_dispatch' && r.display_title === `Refresh ${gameId} ${requestId}`) ||
           matchedRun;
 
         if (!matchedRun) {
@@ -767,15 +829,12 @@ async function triggerRealtimeRefresh() {
         } else if (matchedRun.status === 'in_progress') {
           $('refreshBtnText').textContent = '云端抓取中…';
         } else if (matchedRun.status === 'completed') {
-          if (matchedRun.conclusion !== 'success') {
-            throw new Error(`云端抓取执行异常（${matchedRun.conclusion}），请在 GitHub Actions 查看日志`);
-          }
           break;
         }
       }
 
       if (!matchedRun || matchedRun.status !== 'completed') {
-        throw new Error('等待云端任务超时，任务仍在后台运行，请稍后再点击「实时更新」拉取结果');
+        throw new Error('本页尚未确认云端任务完成。请在 GitHub Actions 核对状态；页面会继续检查已发布快照，无需重复提交');
       }
 
       $('refreshBtnText').textContent = '拉取最新数据…';
@@ -783,38 +842,42 @@ async function triggerRealtimeRefresh() {
       for (let i = 0; i < 4; i++) {
         const res = await fetchLatestCloudDataset();
         latest = res.data;
-        if (getFetchedTimeMs(latest) > prevFetchedMs) break;
+        if (getSnapshotTimeMs(latest) > prevFetchedMs) break;
         await sleep(2500);
       }
       if (latest) {
         hydrateDataset(latest);
+        if (matchedRun.conclusion !== 'success') throw new Error(`云端任务状态：${matchedRun.conclusion}。已读取当前可用快照，请检查来源状态或任务日志`);
+        if (getSnapshotTimeMs(latest) <= prevFetchedMs) {
+          showToast('云端任务已结束，但尚未读到更新的快照；保留当前记录并继续检查。', 'info');
+          return;
+        }
         const addedCount = latest.posts.filter((p) => !prevIds.has(p.id)).length;
+        const partial = ['partial', 'unavailable'].includes(latest.meta.coverage) || latest.meta.sourceStatus?.some((s) => !s.ok);
         showToast(
-          `云端实时抓取完成：共 ${latest.posts.length} 条（新增 ${addedCount} 条），耗时 ${((Date.now() - started) / 1000).toFixed(1)}s`,
-          'success'
+          `《${game.name}》${partial ? '更新了采集状态，来源未完整覆盖' : '已取得新快照'}：收录 ${latest.posts.length} 条（新增 ${addedCount} 条），耗时 ${((Date.now() - started) / 1000).toFixed(1)}s`,
+          partial ? 'info' : 'success'
         );
       }
     } else {
-      $('refreshBtnText').textContent = '实时同步中…';
-      const [cloudResult, runInfo] = await Promise.all([
-        fetchLatestCloudDataset(),
-        fetchLatestWorkflowRun().catch(() => null),
-      ]);
-      const latest = cloudResult.data;
+      $('refreshBtnText').textContent = '读取快照中…';
+      const { data: latest } = await fetchLatestCloudDataset();
+      if (state.dataset && getSnapshotTimeMs(latest) < getSnapshotTimeMs(state.dataset)) {
+        showToast('可访问的快照较旧，保留当前数据。', 'info');
+        return;
+      }
       hydrateDataset(latest);
       const addedCount = latest.posts.filter((p) => !prevIds.has(p.id)).length;
-      const newestMs = getFetchedTimeMs(latest);
+      const newestMs = getSnapshotTimeMs(latest);
 
       if (addedCount > 0 || newestMs > prevFetchedMs) {
         showToast(
-          `已同步云端最新数据：共 ${latest.posts.length} 条（新增 ${addedCount} 条，更新于 ${formatBeijingIso(latest.meta?.fetchedAt)}）`,
+          `已同步《${game.name}》已发布快照：收录 ${latest.posts.length} 条，新增 ${addedCount} 条。`,
           'success'
         );
-      } else if (runInfo && (runInfo.status === 'queued' || runInfo.status === 'in_progress')) {
-        showToast('GitHub 云端正在采集最新官方动态，约 30 秒后再点一次即可加载最新结果。', 'info');
       } else {
         showToast(
-          `已是云端最新数据（共 ${latest.posts.length} 条，采集于 ${formatBeijingIso(latest.meta?.fetchedAt)}）；点右侧 ⚙️ 可一键触发即时爬取。`,
+          `没有更新的已发布快照（已收录 ${latest.posts.length} 条）。本次仅同步快照，未触发采集。`,
           'info'
         );
       }
@@ -825,12 +888,13 @@ async function triggerRealtimeRefresh() {
     btn.disabled = false;
     btn.classList.remove('loading');
     dot.classList.remove('syncing');
-    $('refreshBtnText').textContent = '实时更新';
+    updateSyncModeIndicators();
   }
 }
 
 function csvEscape(val) {
-  const s = String(val ?? '');
+  let s = String(val ?? '');
+  if (/^[\s]*[=+@-]/.test(s)) s = `'${s}`;
   if (/[",\r\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
   return s;
 }
@@ -857,7 +921,7 @@ function exportCurrentCsv() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `yihuan-social-analysis-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `${gameId}-social-analysis-${new Date().toISOString().slice(0, 10)}.csv`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -879,7 +943,7 @@ function bindEvents() {
     }
     setSavedGhToken(val);
     closeSyncModal();
-    showToast('已保存本地 Token！现在点击「实时更新」将直接触发 GitHub 云端实时抓取。', 'success');
+    showToast('已启用即时采集。点击「立即采集」将触发当前游戏的云端任务。', 'success');
   });
   $('clearTokenBtn').addEventListener('click', () => {
     setSavedGhToken('');
@@ -903,22 +967,25 @@ function bindEvents() {
   });
 
   // Date inputs
-  $('startDate').addEventListener('change', (e) => {
-    state.startDate = e.target.value;
-    state.quickRange = 'custom';
-    updateQuickRangeChips();
-    renderAllDynamic();
-  });
-  $('endDate').addEventListener('change', (e) => {
-    state.endDate = e.target.value;
-    state.quickRange = 'custom';
-    updateQuickRangeChips();
-    renderAllDynamic();
-  });
+  for (const key of ['startDate', 'endDate']) {
+    $(key).addEventListener('change', (e) => {
+      let val = e.target.value || (key === 'startDate' ? game.start : game.end);
+      if (val && val < game.start) val = game.start;
+      if (game.end && val > game.end) val = game.end;
+      state[key] = val;
+      if (state.endDate && state.startDate > state.endDate) state[key === 'startDate' ? 'endDate' : 'startDate'] = val;
+      $('startDate').value = state.startDate;
+      $('endDate').value = state.endDate;
+      state.quickRange = 'custom';
+      updateQuickRangeChips();
+      renderAllDynamic();
+    });
+  }
 
   // Quick ranges
-  $('quickRanges').querySelectorAll('.chip').forEach((btn) => {
-    btn.addEventListener('click', () => setQuickRange(btn.dataset.range));
+  $('quickRanges').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-range]');
+    if (btn) setQuickRange(btn.dataset.range);
   });
 
   // Search
@@ -973,3 +1040,4 @@ function bindEvents() {
 
 bindEvents();
 loadInitialData();
+setInterval(followPublishedSnapshot, 60000);

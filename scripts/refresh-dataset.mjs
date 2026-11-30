@@ -6,7 +6,21 @@ import { analyzeDataset } from '../lib/analyzer.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_FILE = path.resolve(__dirname, '../data/dataset.json');
+const ENDFIELD_FILE = path.resolve(__dirname, '../data/endfield.json');
 const START_DATE_ISO = '2026-11-01T00:00:00+08:00';
+
+function readSnapshot(file, fallback = null) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
+  catch (err) { if (err.code === 'ENOENT') return fallback; throw err; }
+}
+
+function writeSnapshot(file, data) {
+  const temp = `${file}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(temp, JSON.stringify(data, null, 2) + '\n', 'utf8');
+    fs.renameSync(temp, file);
+  } finally { fs.rmSync(temp, {force: true}); }
+}
 
 function toRawPost(pv) {
   return {
@@ -43,16 +57,9 @@ function isSamePost(a, b) {
   return false;
 }
 
-async function main() {
+async function refreshYihuan() {
   const started = Date.now();
-  let prev = null;
-  if (fs.existsSync(DATA_FILE)) {
-    try {
-      prev = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
-    } catch (err) {
-      console.warn('[refresh] Failed to read existing dataset.json:', err?.message || err);
-    }
-  }
+  const prev = readSnapshot(DATA_FILE);
   const prevIds = new Set((prev?.posts || []).map((p) => p.id));
 
   const raw = await fetchAllOfficialPosts({ startDateIso: START_DATE_ISO });
@@ -94,7 +101,7 @@ async function main() {
   const addedCount = analyzed.posts.filter((p) => !prevIds.has(p.id)).length;
 
   fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
-  fs.writeFileSync(DATA_FILE, JSON.stringify(analyzed, null, 2) + '\n', 'utf8');
+  writeSnapshot(DATA_FILE, analyzed);
 
   console.log(
     JSON.stringify(
@@ -112,7 +119,32 @@ async function main() {
   );
 }
 
-main().catch((err) => {
+async function refreshEndfield() {
+  const {buildEndfieldDataset} = await import('../lib/endfield.mjs');
+  const previous = readSnapshot(ENDFIELD_FILE);
+  const verifiedPosts = readSnapshot(path.resolve(__dirname, '../data/endfield-verified.json'), []);
+  const snapshot = await buildEndfieldDataset(previous, {verifiedPosts});
+  if (snapshot.gameId !== 'endfield' || !Array.isArray(snapshot.posts) || !snapshot.meta?.coverage ||
+      snapshot.posts.some(p => !p.id || !p.title || !p.url?.startsWith('https://') || !p.analysis ||
+        !p.contentType || !p.remark || !/^2026-11-(0[1-9]|[12]\d|30)$/.test(p.date))) {
+    throw new Error('终末地快照字段或日期校验失败，保留旧文件');
+  }
+  writeSnapshot(ENDFIELD_FILE, snapshot);
+  console.log(JSON.stringify({game: snapshot.gameId, count: snapshot.posts.length, coverage: snapshot.meta.coverage,
+    sourceStatus: snapshot.meta.sourceStatus}, null, 2));
+  if (snapshot.meta.coverage === 'unavailable') throw new Error('终末地所有自动采集源不可用，未将历史数据标作新抓取');
+}
+
+async function main(game) {
+  const jobs = {yihuan:refreshYihuan, endfield:refreshEndfield};
+  const ids = game === 'all' ? Object.keys(jobs) : [game];
+  if (!ids.every(id => Object.hasOwn(jobs, id))) throw new Error('game 须为 yihuan、endfield 或 all');
+  const results = await Promise.allSettled(ids.map(id => jobs[id]()));
+  const errors = results.flatMap((r,i) => r.status === 'rejected' ? [`${ids[i]}: ${r.reason?.message || r.reason}`] : []);
+  if (errors.length) throw new Error(errors.join('; '));
+}
+
+main(process.argv[2] ?? 'all').catch((err) => {
   console.error('[refresh] Failed:', err?.stack || err);
   process.exit(1);
 });

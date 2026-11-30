@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《异环》官方内容分析台 · 2026.11起</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <title>游戏官方社媒 · 宣发分析台</title>
+  <link rel="stylesheet" href="./styles.css?v=multi-game-1" />
 </head>
 <body>
   <header class="topbar">
@@ -19,10 +19,10 @@
         </div>
         <div>
           <div class="brand-title-row">
-            <h1>《异环》官方内容分析台</h1>
-            <span class="version-pill">1.5「致电，空想迷数」</span>
+            <h1 id="gameHeading">官方内容分析台</h1>
+            <span class="version-pill" id="periodLabel">监测档案</span>
           </div>
-          <p class="brand-sub">监测起点 2026-11-01 · 架构对标飞书宣发调研表 · GitHub 云端定时 &amp; 实时同步</p>
+          <p class="brand-sub">官方发布档案 · 时间线、物料配置与宣发分析</p>
         </div>
       </div>
 
@@ -45,7 +45,7 @@
             <polyline points="1 20 1 14 7 14" />
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
           </svg>
-          <span id="refreshBtnText">实时更新</span>
+          <span id="refreshBtnText">同步最新快照</span>
         </button>
         <button type="button" class="icon-btn sync-config-btn" id="syncConfigBtn" title="云端更新状态与即时触发设置" aria-label="云端更新设置">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -60,6 +60,12 @@
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <main class="container">
+    <nav class="game-switch" aria-label="选择监测游戏">
+      <span class="game-switch-label">监测游戏</span>
+      <a href="?game=yihuan" data-game="yihuan">异环</a>
+      <a href="?game=endfield" data-game="endfield">明日方舟：终末地</a>
+    </nav>
+    <div id="coverageNotice" class="coverage-notice" role="status" hidden></div>
     <!-- KPI Summary Row -->
     <section class="kpi-grid" aria-label="核心指标总览">
       <article class="kpi-card">
@@ -93,7 +99,7 @@
         <div class="kpi-value-row">
           <span class="kpi-value kpi-value-text" id="kpiDateSpan">--</span>
         </div>
-        <div class="kpi-foot" id="kpiSourceFoot">官方多源直连 · 支持一键更新</div>
+        <div class="kpi-foot" id="kpiSourceFoot">北京时间（UTC+8）</div>
       </article>
     </section>
 
@@ -103,7 +109,7 @@
         <div class="tab-bar" role="tablist" aria-label="深度分析视图">
           <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="strategy">宣发策略总览</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="charts">发布节奏与类型分布</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sop">五星角色物料 SOP 对标</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sop">角色物料 SOP 对标</button>
         </div>
         <div class="source-badges" id="sourceBadges"></div>
       </div>
@@ -121,7 +127,7 @@
         <div class="charts-grid">
           <div class="chart-box">
             <div class="chart-box-header">
-              <h3>每日发布节奏（2026-11-01 起）</h3>
+              <h3>每日发布节奏</h3>
               <span class="chart-hint">悬停查看当日内容，点击柱条可按日期筛选</span>
             </div>
             <div class="chart-canvas" id="dailyChart"></div>
@@ -154,13 +160,7 @@
             <span class="date-sep">至</span>
             <input type="date" id="endDate" />
           </div>
-          <div class="quick-ranges" id="quickRanges">
-            <button type="button" class="chip active" data-range="all">全部 (11/01起)</button>
-            <button type="button" class="chip" data-range="stage-1">曳尔沐期 11/01-11/11</button>
-            <button type="button" class="chip" data-range="stage-2">中段&amp;TGA 11/12-11/19</button>
-            <button type="button" class="chip" data-range="stage-3">Exe期 11/20-11/30</button>
-            <button type="button" class="chip" data-range="7d">近7天</button>
-          </div>
+          <div class="quick-ranges" id="quickRanges"></div>
         </div>
 
         <div class="filter-group filter-search-group">
@@ -170,7 +170,7 @@
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input type="search" id="searchInput" placeholder="搜索标题、备注、分析、话题、角色（如：Exe、TGA、时装、PV）…" />
+            <input type="search" id="searchInput" placeholder="搜索标题、备注、分析、话题或角色…" />
           </div>
         </div>
       </div>
@@ -187,12 +187,6 @@
           <label class="filter-label-inline" for="characterSelect">聚焦角色</label>
           <select id="characterSelect">
             <option value="">全部角色 / 主题</option>
-            <option value="曳尔沐">曳尔沐（1.5上半限定）</option>
-            <option value="Exe">Exe（1.5下半限定）</option>
-            <option value="卡厄斯">卡厄斯（复刻）</option>
-            <option value="真红">真红（复刻）</option>
-            <option value="绘莉">绘莉（新卫星）</option>
-            <option value="妮夏">妮夏（新卫星）</option>
           </select>
 
           <label class="filter-label-inline" for="sortSelect">排序方式</label>
@@ -240,7 +234,7 @@
     <div class="modal-header">
       <div>
         <h3 id="syncModalTitle">云端实时更新设置</h3>
-        <p class="modal-sub">GitHub Actions 每小时自动采集 B站官方 + 官网公告，也支持随时触发即时抓取</p>
+        <p class="modal-sub">GitHub Actions 按小时采集。浏览者可随时同步已发布快照；有仓库权限时可单独采集当前游戏。</p>
       </div>
       <button type="button" class="icon-btn" id="syncModalCloseBtn" aria-label="关闭设置">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -256,7 +250,7 @@
           <span class="sync-mode-pill" id="syncModeBadge">云端每小时自动同步</span>
         </div>
         <div class="sync-status-row">
-          <span class="sync-status-label">最近云端采集任务</span>
+          <span class="sync-status-label">最近仓库任务（所有游戏）</span>
           <span class="sync-status-val" id="cloudRunStatusText">查询中…</span>
         </div>
       </div>
@@ -271,7 +265,7 @@
           autocomplete="off"
         />
         <p class="modal-hint">
-          不填也可直接点「实时更新」拉取云端最新数据；填入后点击「实时更新」将直接触发 GitHub 云端即时抓取并自动刷新页面。Token 仅存于当前浏览器 localStorage，不会上传至第三方服务器。
+          不填即可同步已发布快照。启用后，「立即采集」会向 GitHub 提交当前游戏的抓取任务。Token 仅保存在此浏览器，并仅发送给 GitHub API；也可不保存，直接到下方 GitHub 页面手动触发。
         </p>
       </div>
 
@@ -290,6 +284,6 @@
     </div>
   </section>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=multi-game-1"></script>
 </body>
 </html>

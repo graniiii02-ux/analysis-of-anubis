@@ -1,9 +1,20 @@
 name: Refresh Official Dataset
+run-name: Refresh ${{ inputs.game || 'all' }} ${{ inputs.request_id || 'scheduled' }}
 
 on:
   schedule:
     - cron: '0 * * * *'
   workflow_dispatch:
+    inputs:
+      game:
+        description: Game to refresh
+        type: choice
+        options: [all, yihuan, endfield]
+        default: all
+      request_id:
+        description: Optional dashboard request ID
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -15,7 +26,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,14 +36,21 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Verify data adapters
+        run: node --test tests/*.mjs
+
       - name: Fetch and analyze latest official posts
-        run: node scripts/refresh-dataset.mjs
+        id: collect
+        env:
+          TARGET_GAME: ${{ inputs.game || 'all' }}
+        run: node scripts/refresh-dataset.mjs "$TARGET_GAME"
 
       - name: Commit and push updated dataset
+        if: ${{ !cancelled() && steps.collect.outcome != 'skipped' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/dataset.json
+          git add -- data/dataset.json data/endfield.json
           if git diff --cached --quiet; then
             echo "No dataset changes to commit."
           else
