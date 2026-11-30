@@ -543,13 +543,157 @@ function hydrateDataset(data) {
   renderAllDynamic();
 }
 
-async function loadInitialData() {
+const GH_OWNER = 'graniiii02-ux';
+const GH_REPO = 'yihuan-social-analytics';
+const GH_BRANCH = 'main';
+const GH_WORKFLOW_FILE = 'refresh-data.yml';
+const GH_TOKEN_STORAGE_KEY = 'yihuan_analytics_gh_token';
+const RAW_DATASET_URL = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${GH_BRANCH}/data/dataset.json`;
+const WORKFLOW_RUNS_API = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW_FILE}/runs?per_page=5`;
+const WORKFLOW_DISPATCH_API = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW_FILE}/dispatches`;
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function getSavedGhToken() {
   try {
-    const res = await fetch('./data/dataset.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (!data || !Array.isArray(data.posts)) throw new Error('数据格式异常');
-    hydrateDataset(data);
+    return (localStorage.getItem(GH_TOKEN_STORAGE_KEY) || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+function setSavedGhToken(token) {
+  try {
+    const clean = String(token || '').trim();
+    if (clean) localStorage.setItem(GH_TOKEN_STORAGE_KEY, clean);
+    else localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
+  } catch {}
+  updateSyncModeIndicators();
+}
+
+function updateSyncModeIndicators() {
+  const hasToken = Boolean(getSavedGhToken());
+  const cfgBtn = $('syncConfigBtn');
+  const badge = $('syncModeBadge');
+  if (cfgBtn) cfgBtn.classList.toggle('token-active', hasToken);
+  if (badge) {
+    badge.textContent = hasToken ? '站内一键即时抓取（已启用）' : '云端每小时自动同步';
+    badge.classList.toggle('active', hasToken);
+  }
+}
+
+async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 10000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { ...options, signal: controller.signal });
+    const text = await res.text();
+    let json = null;
+    try {
+      json = text ? JSON.parse(text) : null;
+    } catch {}
+    return { ok: res.ok, status: res.status, json, text };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function isValidDataset(data) {
+  return Boolean(data && Array.isArray(data.posts));
+}
+
+function getFetchedTimeMs(data) {
+  const ms = Date.parse(data?.meta?.fetchedAt || '');
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+async function fetchLatestCloudDataset() {
+  const ts = Date.now();
+  const [pagesRes, rawRes] = await Promise.allSettled([
+    fetchJsonWithTimeout(`./data/dataset.json?t=${ts}`, { cache: 'no-store' }, 8000),
+    fetchJsonWithTimeout(`${RAW_DATASET_URL}?t=${ts}`, { cache: 'no-store' }, 9000),
+  ]);
+
+  const candidates = [];
+  if (pagesRes.status === 'fulfilled' && pagesRes.value.ok && isValidDataset(pagesRes.value.json)) {
+    candidates.push({ data: pagesRes.value.json, source: 'pages' });
+  }
+  if (rawRes.status === 'fulfilled' && rawRes.value.ok && isValidDataset(rawRes.value.json)) {
+    candidates.push({ data: rawRes.value.json, source: 'raw' });
+  }
+  if (!candidates.length) {
+    throw new Error('无法拉取云端数据集，请检查网络连接');
+  }
+  candidates.sort((a, b) => getFetchedTimeMs(b.data) - getFetchedTimeMs(a.data));
+  return candidates[0];
+}
+
+async function fetchLatestWorkflowRun(token = '') {
+  const headers = { Accept: 'application/vnd.github+json' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const res = await fetchJsonWithTimeout(`${WORKFLOW_RUNS_API}&t=${Date.now()}`, { headers, cache: 'no-store' }, 8000);
+  if (!res.ok || !res.json?.workflow_runs?.length) return null;
+  return res.json.workflow_runs[0];
+}
+
+function formatRunStatusLabel(run) {
+  if (!run) return '暂无云端记录';
+  if (run.status === 'queued') return '排队中…';
+  if (run.status === 'in_progress') return '正在云端抓取…';
+  if (run.status === 'completed') {
+    const time = formatBeijingIso(run.updated_at || run.created_at);
+    if (run.conclusion === 'success') return `成功（${time}）`;
+    return `异常：${run.conclusion || 'failed'}（${time}）`;
+  }
+  return `${run.status}`;
+}
+
+async function refreshCloudRunStatusDisplay() {
+  const el = $('cloudRunStatusText');
+  if (!el) return;
+  el.textContent = '查询中…';
+  try {
+    const run = await fetchLatestWorkflowRun(getSavedGhToken());
+    if (!run) {
+      el.textContent = '尚未运行过定时任务';
+      return;
+    }
+    el.innerHTML = `<a href="${esc(run.html_url)}" target="_blank" rel="noopener noreferrer">${esc(formatRunStatusLabel(run))}</a>`;
+  } catch {
+    el.textContent = '无法连接 GitHub API（不影响本地筛选与导出）';
+  }
+}
+
+function openSyncModal() {
+  $('ghTokenInput').value = getSavedGhToken();
+  updateSyncModeIndicators();
+  $('syncModalBackdrop').hidden = false;
+  $('syncModal').hidden = false;
+  refreshCloudRunStatusDisplay();
+}
+
+function closeSyncModal() {
+  $('syncModalBackdrop').hidden = true;
+  $('syncModal').hidden = true;
+}
+
+async function loadInitialData() {
+  updateSyncModeIndicators();
+  try {
+    const res = await fetchJsonWithTimeout(`./data/dataset.json?t=${Date.now()}`, { cache: 'no-store' }, 8000);
+    if (!res.ok || !isValidDataset(res.json)) throw new Error(`HTTP ${res.status}`);
+    hydrateDataset(res.json);
+
+    // Quietly check raw.githubusercontent.com for any newer committed data
+    fetchJsonWithTimeout(`${RAW_DATASET_URL}?t=${Date.now()}`, { cache: 'no-store' }, 6000)
+      .then((rawRes) => {
+        if (rawRes.ok && isValidDataset(rawRes.json) && getFetchedTimeMs(rawRes.json) > getFetchedTimeMs(state.dataset)) {
+          hydrateDataset(rawRes.json);
+        }
+      })
+      .catch(() => {});
   } catch (err) {
     $('lastUpdatedText').textContent = '数据加载失败';
     showToast(`数据加载失败：${err.message}`, 'error');
@@ -557,7 +701,132 @@ async function loadInitialData() {
 }
 
 async function triggerRealtimeRefresh() {
-  showToast('当前为公网静态快照版，暂不支持在线实时爬取刷新。', 'info');
+  const btn = $('refreshBtn');
+  const dot = $('statusDot');
+  btn.disabled = true;
+  btn.classList.add('loading');
+  dot.classList.add('syncing');
+  const started = Date.now();
+  const prevIds = new Set((state.dataset?.posts || []).map((p) => p.id));
+  const prevFetchedMs = getFetchedTimeMs(state.dataset);
+  const token = getSavedGhToken();
+
+  try {
+    if (token) {
+      $('refreshBtnText').textContent = '触发云端抓取…';
+      const dispatchStartedMs = Date.now();
+      const dispatchRes = await fetchJsonWithTimeout(
+        WORKFLOW_DISPATCH_API,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ ref: GH_BRANCH }),
+        },
+        12000
+      );
+
+      if (!dispatchRes.ok) {
+        if (dispatchRes.status === 401 || dispatchRes.status === 403) {
+          openSyncModal();
+          throw new Error('GitHub Token 无效或缺少 Actions 写入权限，请重新检查设置');
+        }
+        throw new Error(`触发云端任务失败（HTTP ${dispatchRes.status}）`);
+      }
+
+      showToast('已向 GitHub 云端派发实时抓取任务，正在等待完成…', 'info');
+
+      let matchedRun = null;
+      for (let attempt = 0; attempt < 42; attempt++) {
+        await sleep(3500);
+        const runsRes = await fetchJsonWithTimeout(
+          `${WORKFLOW_RUNS_API}&t=${Date.now()}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: 'application/vnd.github+json',
+            },
+            cache: 'no-store',
+          },
+          10000
+        );
+        const runs = runsRes.json?.workflow_runs || [];
+        matchedRun =
+          runs.find((r) => Date.parse(r.created_at) >= dispatchStartedMs - 15000) ||
+          matchedRun;
+
+        if (!matchedRun) {
+          $('refreshBtnText').textContent = '等待云端启动…';
+          continue;
+        }
+        if (matchedRun.status === 'queued') {
+          $('refreshBtnText').textContent = '云端排队中…';
+        } else if (matchedRun.status === 'in_progress') {
+          $('refreshBtnText').textContent = '云端抓取中…';
+        } else if (matchedRun.status === 'completed') {
+          if (matchedRun.conclusion !== 'success') {
+            throw new Error(`云端抓取执行异常（${matchedRun.conclusion}），请在 GitHub Actions 查看日志`);
+          }
+          break;
+        }
+      }
+
+      if (!matchedRun || matchedRun.status !== 'completed') {
+        throw new Error('等待云端任务超时，任务仍在后台运行，请稍后再点击「实时更新」拉取结果');
+      }
+
+      $('refreshBtnText').textContent = '拉取最新数据…';
+      let latest = null;
+      for (let i = 0; i < 4; i++) {
+        const res = await fetchLatestCloudDataset();
+        latest = res.data;
+        if (getFetchedTimeMs(latest) > prevFetchedMs) break;
+        await sleep(2500);
+      }
+      if (latest) {
+        hydrateDataset(latest);
+        const addedCount = latest.posts.filter((p) => !prevIds.has(p.id)).length;
+        showToast(
+          `云端实时抓取完成：共 ${latest.posts.length} 条（新增 ${addedCount} 条），耗时 ${((Date.now() - started) / 1000).toFixed(1)}s`,
+          'success'
+        );
+      }
+    } else {
+      $('refreshBtnText').textContent = '实时同步中…';
+      const [cloudResult, runInfo] = await Promise.all([
+        fetchLatestCloudDataset(),
+        fetchLatestWorkflowRun().catch(() => null),
+      ]);
+      const latest = cloudResult.data;
+      hydrateDataset(latest);
+      const addedCount = latest.posts.filter((p) => !prevIds.has(p.id)).length;
+      const newestMs = getFetchedTimeMs(latest);
+
+      if (addedCount > 0 || newestMs > prevFetchedMs) {
+        showToast(
+          `已同步云端最新数据：共 ${latest.posts.length} 条（新增 ${addedCount} 条，更新于 ${formatBeijingIso(latest.meta?.fetchedAt)}）`,
+          'success'
+        );
+      } else if (runInfo && (runInfo.status === 'queued' || runInfo.status === 'in_progress')) {
+        showToast('GitHub 云端正在采集最新官方动态，约 30 秒后再点一次即可加载最新结果。', 'info');
+      } else {
+        showToast(
+          `已是云端最新数据（共 ${latest.posts.length} 条，采集于 ${formatBeijingIso(latest.meta?.fetchedAt)}）；点右侧 ⚙️ 可一键触发即时爬取。`,
+          'info'
+        );
+      }
+    }
+  } catch (err) {
+    showToast(`实时更新失败：${err.message}`, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove('loading');
+    dot.classList.remove('syncing');
+    $('refreshBtnText').textContent = '实时更新';
+  }
 }
 
 function csvEscape(val) {
@@ -599,6 +868,24 @@ function exportCurrentCsv() {
 function bindEvents() {
   $('refreshBtn').addEventListener('click', triggerRealtimeRefresh);
   $('exportCsvBtn').addEventListener('click', exportCurrentCsv);
+  $('syncConfigBtn').addEventListener('click', openSyncModal);
+  $('syncModalCloseBtn').addEventListener('click', closeSyncModal);
+  $('syncModalBackdrop').addEventListener('click', closeSyncModal);
+  $('saveTokenBtn').addEventListener('click', () => {
+    const val = $('ghTokenInput').value.trim();
+    if (!val) {
+      showToast('请先输入 GitHub Fine-grained Token，或点击「清除 Token」切换回自动同步模式', 'error');
+      return;
+    }
+    setSavedGhToken(val);
+    closeSyncModal();
+    showToast('已保存本地 Token！现在点击「实时更新」将直接触发 GitHub 云端实时抓取。', 'success');
+  });
+  $('clearTokenBtn').addEventListener('click', () => {
+    setSavedGhToken('');
+    $('ghTokenInput').value = '';
+    showToast('已清除本地 Token，切换为云端每小时自动同步模式。', 'info');
+  });
 
   // Tabs
   document.querySelectorAll('.tab-btn').forEach((btn) => {
@@ -677,7 +964,10 @@ function bindEvents() {
   $('drawerCloseBtn').addEventListener('click', closeDrawer);
   $('drawerBackdrop').addEventListener('click', closeDrawer);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDrawer();
+    if (e.key === 'Escape') {
+      closeDrawer();
+      closeSyncModal();
+    }
   });
 }
 

@@ -1,0 +1,10 @@
+{
+  "name": "yihuan-social-analytics-pages",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "《异环》官方内容分析台（GitHub Pages + GitHub Actions 自动与按需实时更新版）",
+  "scripts": {
+    "refresh": "node scripts/refresh-dataset.mjs"
+  }
+}

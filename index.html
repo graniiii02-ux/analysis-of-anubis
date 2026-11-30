@@ -22,7 +22,7 @@
             <h1>《异环》官方内容分析台</h1>
             <span class="version-pill">1.5「致电，空想迷数」</span>
           </div>
-          <p class="brand-sub">监测起点 2026-11-01 · 架构对标飞书宣发调研表 · 公网静态快照版</p>
+          <p class="brand-sub">监测起点 2026-11-01 · 架构对标飞书宣发调研表 · GitHub 云端定时 &amp; 实时同步</p>
         </div>
       </div>
 
@@ -39,13 +39,19 @@
           </svg>
           <span>导出 CSV</span>
         </button>
-        <button type="button" class="btn btn-primary" id="refreshBtn" style="display:none" aria-hidden="true">
+        <button type="button" class="btn btn-primary" id="refreshBtn" title="同步 GitHub 云端最新数据；配置本地 Token 后可一键触发即时爬取">
           <svg class="refresh-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="23 4 23 10 17 10" />
             <polyline points="1 20 1 14 7 14" />
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
           </svg>
           <span id="refreshBtnText">实时更新</span>
+        </button>
+        <button type="button" class="icon-btn sync-config-btn" id="syncConfigBtn" title="云端更新状态与即时触发设置" aria-label="云端更新设置">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
         </button>
       </div>
     </div>
@@ -227,6 +233,62 @@
     </div>
     <div class="drawer-body" id="drawerBody"></div>
   </aside>
+
+  <!-- Cloud Sync Modal -->
+  <div class="modal-backdrop" id="syncModalBackdrop" hidden></div>
+  <section class="modal" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle" hidden>
+    <div class="modal-header">
+      <div>
+        <h3 id="syncModalTitle">云端实时更新设置</h3>
+        <p class="modal-sub">GitHub Actions 每小时自动采集 B站官方 + 官网公告，也支持随时触发即时抓取</p>
+      </div>
+      <button type="button" class="icon-btn" id="syncModalCloseBtn" aria-label="关闭设置">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="sync-status-card" id="cloudRunStatusBox">
+        <div class="sync-status-row">
+          <span class="sync-status-label">当前更新模式</span>
+          <span class="sync-mode-pill" id="syncModeBadge">云端每小时自动同步</span>
+        </div>
+        <div class="sync-status-row">
+          <span class="sync-status-label">最近云端采集任务</span>
+          <span class="sync-status-val" id="cloudRunStatusText">查询中…</span>
+        </div>
+      </div>
+
+      <div class="modal-field">
+        <label for="ghTokenInput">GitHub Fine-grained Token（可选 · 仅保存于当前浏览器本地）</label>
+        <input
+          type="password"
+          id="ghTokenInput"
+          class="modal-input"
+          placeholder="github_pat_...（仅需本仓库 Actions: Read and write 权限）"
+          autocomplete="off"
+        />
+        <p class="modal-hint">
+          不填也可直接点「实时更新」拉取云端最新数据；填入后点击「实时更新」将直接触发 GitHub 云端即时抓取并自动刷新页面。Token 仅存于当前浏览器 localStorage，不会上传至第三方服务器。
+        </p>
+      </div>
+
+      <div class="modal-actions">
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/graniiii02-ux/yihuan-social-analytics/actions/workflows/refresh-data.yml"
+          target="_blank"
+          rel="noopener noreferrer"
+        >去 GitHub 手动触发</a>
+        <div class="modal-actions-right">
+          <button type="button" class="btn btn-secondary" id="clearTokenBtn">清除 Token</button>
+          <button type="button" class="btn btn-primary" id="saveTokenBtn">保存并启用即时抓取</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <script src="./app.js"></script>
 </body>
