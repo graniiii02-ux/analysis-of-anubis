@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《异环》官方内容分析台 · 2026.11起</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3a9 9 0 0 1 6.36 15.36" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>《异环》官方内容分析台</h1>
+            <span class="version-pill">1.5「致电，空想迷数」</span>
+          </div>
+          <p class="brand-sub">监测起点 2026-11-01 · 架构对标飞书宣发调研表 · 公网静态快照版</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="sync-meta" id="syncMeta">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="lastUpdatedText">正在加载数据…</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="exportCsvBtn" title="导出当前筛选结果为飞书兼容 CSV">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>导出 CSV</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="refreshBtn" style="display:none" aria-hidden="true">
+          <svg class="refresh-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10" />
+            <polyline points="1 20 1 14 7 14" />
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+          </svg>
+          <span id="refreshBtnText">实时更新</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- KPI Summary Row -->
+    <section class="kpi-grid" aria-label="核心指标总览">
+      <article class="kpi-card">
+        <div class="kpi-label">监测社媒内容</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" id="kpiTotal">--</span>
+          <span class="kpi-unit">条</span>
+        </div>
+        <div class="kpi-foot" id="kpiTotalFoot">当前筛选显示 -- 条</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">官方视频累计播放</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" id="kpiViews">--</span>
+          <span class="kpi-unit">次</span>
+        </div>
+        <div class="kpi-foot" id="kpiViewsFoot">含角色PV / EP / 实机 / 剧情短片</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">主力内容类型</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value kpi-value-text" id="kpiTopType">--</span>
+        </div>
+        <div class="kpi-foot" id="kpiTopTypeFoot">占比 --%</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">核心监测周期</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value kpi-value-text" id="kpiDateSpan">--</span>
+        </div>
+        <div class="kpi-foot" id="kpiSourceFoot">官方多源直连 · 支持一键更新</div>
+      </article>
+    </section>
+
+    <!-- Strategic Overview Tabs -->
+    <section class="panel overview-panel">
+      <div class="panel-header">
+        <div class="tab-bar" role="tablist" aria-label="深度分析视图">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="strategy">宣发策略总览</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="charts">发布节奏与类型分布</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sop">五星角色物料 SOP 对标</button>
+        </div>
+        <div class="source-badges" id="sourceBadges"></div>
+      </div>
+
+      <div class="tab-pane active" id="tab-strategy">
+        <div class="strategy-headline" id="strategyHeadline"></div>
+        <div class="pillars-grid" id="pillarsGrid"></div>
+        <div class="topics-row">
+          <span class="topics-label">官方核心传播话题</span>
+          <div class="topics-list" id="topicsList"></div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-charts">
+        <div class="charts-grid">
+          <div class="chart-box">
+            <div class="chart-box-header">
+              <h3>每日发布节奏（2026-11-01 起）</h3>
+              <span class="chart-hint">悬停查看当日内容，点击柱条可按日期筛选</span>
+            </div>
+            <div class="chart-canvas" id="dailyChart"></div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-box-header">
+              <h3>内容类型结构分布</h3>
+              <span class="chart-hint">点击类型条目可快速筛选明细表</span>
+            </div>
+            <div class="type-bars" id="typeDistribution"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-sop">
+        <div class="sop-header-note" id="sopNote"></div>
+        <div class="sop-table-wrap">
+          <table class="sop-table" id="sopTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Workbench -->
+    <section class="panel filter-panel" aria-label="时间段与发布内容筛选">
+      <div class="filter-row filter-row-top">
+        <div class="filter-group">
+          <label class="filter-label" for="startDate">时间段筛选</label>
+          <div class="date-range">
+            <input type="date" id="startDate" value="2026-11-01" min="2026-11-01" />
+            <span class="date-sep">至</span>
+            <input type="date" id="endDate" />
+          </div>
+          <div class="quick-ranges" id="quickRanges">
+            <button type="button" class="chip active" data-range="all">全部 (11/01起)</button>
+            <button type="button" class="chip" data-range="stage-1">曳尔沐期 11/01-11/11</button>
+            <button type="button" class="chip" data-range="stage-2">中段&amp;TGA 11/12-11/19</button>
+            <button type="button" class="chip" data-range="stage-3">Exe期 11/20-11/30</button>
+            <button type="button" class="chip" data-range="7d">近7天</button>
+          </div>
+        </div>
+
+        <div class="filter-group filter-search-group">
+          <label class="filter-label" for="searchInput">发布内容关键词</label>
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="search" id="searchInput" placeholder="搜索标题、备注、分析、话题、角色（如：Exe、TGA、时装、PV）…" />
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row filter-row-mid">
+        <div class="filter-group">
+          <span class="filter-label">内容类型（支持多选）</span>
+          <div class="type-chips" id="typeChips"></div>
+        </div>
+      </div>
+
+      <div class="filter-row filter-row-bottom">
+        <div class="filter-inline">
+          <label class="filter-label-inline" for="characterSelect">聚焦角色</label>
+          <select id="characterSelect">
+            <option value="">全部角色 / 主题</option>
+            <option value="曳尔沐">曳尔沐（1.5上半限定）</option>
+            <option value="Exe">Exe（1.5下半限定）</option>
+            <option value="卡厄斯">卡厄斯（复刻）</option>
+            <option value="真红">真红（复刻）</option>
+            <option value="绘莉">绘莉（新卫星）</option>
+            <option value="妮夏">妮夏（新卫星）</option>
+          </select>
+
+          <label class="filter-label-inline" for="sortSelect">排序方式</label>
+          <select id="sortSelect">
+            <option value="asc">时间线升序（参考表顺序）</option>
+            <option value="desc">最新发布优先</option>
+            <option value="views">播放/阅读量降序</option>
+          </select>
+
+          <div class="view-toggle" role="group" aria-label="列表展示模式">
+            <button type="button" class="toggle-btn active" data-view="grouped">按阶段分组</button>
+            <button type="button" class="toggle-btn" data-view="flat">平铺明细表</button>
+          </div>
+        </div>
+
+        <div class="filter-summary">
+          <span id="filterResultCount">显示 0 / 0 条</span>
+          <button type="button" class="btn-link" id="resetFiltersBtn">重置筛选</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Analysis Content -->
+    <section id="contentArea" class="content-area" aria-label="社媒内容时间线与分析"></section>
+  </main>
+
+  <!-- Detail Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="detailDrawer" aria-hidden="true" aria-label="社媒内容详情">
+    <div class="drawer-header">
+      <div class="drawer-meta" id="drawerMeta"></div>
+      <button type="button" class="icon-btn" id="drawerCloseBtn" aria-label="关闭详情">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <script src="./app.js"></script>
+</body>
+</html>
