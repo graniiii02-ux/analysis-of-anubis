@@ -3,17 +3,17 @@
     "game": "《异环》",
     "versionFocus": "1.5版本「致电，空想迷数」",
     "startDate": "2026-11-01",
-    "fetchedAt": "2026-12-01T17:50:38.032Z",
-    "totalPosts": 44,
-    "rawCount": 54,
+    "fetchedAt": "2026-12-01T19:53:04.257Z",
+    "totalPosts": 45,
+    "rawCount": 48,
     "videoCount": 6,
     "totalVideoViews": 8041703,
     "sourceStatus": [
       {
         "name": "B站《异环》官方账号 (UID 3546636978489848)",
         "ok": true,
-        "fetched": 48,
-        "detail": "视频 6 / 图文 40 / 专栏 2 / 实时动态 0"
+        "fetched": 42,
+        "detail": "视频 0 / 图文 40 / 专栏 2 / 实时动态 0"
       },
       {
         "name": "《异环》官方网站公告 (yh.wanmei.com)",
@@ -46,15 +46,15 @@
     "topTopics": [
       {
         "tag": "#异环#",
-        "count": 44
+        "count": 45
       },
       {
         "tag": "#致电空想迷数#",
-        "count": 33
+        "count": 34
       },
       {
         "tag": "#异环Exe#",
-        "count": 13
+        "count": 14
       },
       {
         "tag": "#异环曳尔沐#",
@@ -90,7 +90,7 @@
       "PV&动画短片": 3,
       "皮肤展示": 4,
       "运营类": 18,
-      "音乐上架&EP": 4,
+      "音乐上架&EP": 5,
       "线下&联动": 3,
       "UGC激励": 1,
       "美宣物料": 3,
@@ -141,7 +141,7 @@
       "name": "1.5下半程 & Exe卡池爆发期",
       "range": "11/20 - 11/30",
       "badge": "1.5 下半",
-      "postCount": 15,
+      "postCount": 16,
       "totalViews": 3010212,
       "topTypes": [
         "运营类(7)",
@@ -389,7 +389,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 235030,
+        "views": 235038,
         "likes": 0,
         "comments": 0
       },
@@ -426,7 +426,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 215164,
+        "views": 215172,
         "likes": 0,
         "comments": 0
       },
@@ -463,7 +463,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 243505,
+        "views": 243514,
         "likes": 0,
         "comments": 0
       },
@@ -500,7 +500,7 @@
         "真红"
       ],
       "metrics": {
-        "views": 206569,
+        "views": 206578,
         "likes": 0,
         "comments": 0
       },
@@ -539,7 +539,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 257021,
+        "views": 257029,
         "likes": 0,
         "comments": 0,
         "shares": 0
@@ -577,7 +577,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 239171,
+        "views": 239181,
         "likes": 0,
         "comments": 0
       },
@@ -611,7 +611,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 276690,
+        "views": 276699,
         "likes": 0,
         "comments": 0
       },
@@ -648,7 +648,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 218760,
+        "views": 218771,
         "likes": 0,
         "comments": 0
       },
@@ -685,7 +685,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 259953,
+        "views": 259964,
         "likes": 0,
         "comments": 0
       },
@@ -722,7 +722,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 275893,
+        "views": 275904,
         "likes": 0,
         "comments": 0
       },
@@ -800,7 +800,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 276154,
+        "views": 276166,
         "likes": 0,
         "comments": 0
       },
@@ -838,7 +838,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 360411,
+        "views": 360423,
         "likes": 2647,
         "comments": 728,
         "shares": 0
@@ -876,7 +876,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 287993,
+        "views": 288007,
         "likes": 0,
         "comments": 0
       },
@@ -955,7 +955,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 349704,
+        "views": 349717,
         "likes": 0,
         "comments": 0
       },
@@ -1061,7 +1061,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 382352,
+        "views": 382369,
         "likes": 0,
         "comments": 0
       },
@@ -1098,7 +1098,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 282501,
+        "views": 282525,
         "likes": 0,
         "comments": 0
       },
@@ -1132,7 +1132,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 318500,
+        "views": 318524,
         "likes": 0,
         "comments": 0
       },
@@ -1166,7 +1166,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 290755,
+        "views": 290784,
         "likes": 0,
         "comments": 0
       },
@@ -1202,7 +1202,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 436558,
+        "views": 436623,
         "likes": 0,
         "comments": 0
       },
@@ -1238,7 +1238,7 @@
         "绘莉"
       ],
       "metrics": {
-        "views": 387825,
+        "views": 387891,
         "likes": 0,
         "comments": 0
       },
@@ -1302,7 +1302,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 360107,
+        "views": 360154,
         "likes": 0,
         "comments": 0
       },
@@ -1340,7 +1340,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 546549,
+        "views": 546646,
         "likes": 0,
         "comments": 0,
         "shares": 0
@@ -1376,7 +1376,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 335045,
+        "views": 335112,
         "likes": 0,
         "comments": 0
       },
@@ -1413,7 +1413,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 229924,
+        "views": 230005,
         "likes": 0,
         "comments": 0
       },
@@ -1450,7 +1450,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 285758,
+        "views": 285831,
         "likes": 0,
         "comments": 0
       },
@@ -1531,7 +1531,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 230812,
+        "views": 230892,
         "likes": 0,
         "comments": 0
       },
@@ -1568,7 +1568,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 336195,
+        "views": 336283,
         "likes": 0,
         "comments": 0
       },
@@ -1605,7 +1605,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 227356,
+        "views": 227446,
         "likes": 0,
         "comments": 0
       },
@@ -1642,7 +1642,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 192342,
+        "views": 192435,
         "likes": 0,
         "comments": 0
       },
@@ -1679,7 +1679,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 229165,
+        "views": 229269,
         "likes": 0,
         "comments": 0
       },
@@ -1716,7 +1716,7 @@
         "卡厄斯"
       ],
       "metrics": {
-        "views": 277345,
+        "views": 277464,
         "likes": 0,
         "comments": 0
       },
@@ -1797,7 +1797,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 184233,
+        "views": 184377,
         "likes": 0,
         "comments": 0
       },
@@ -1837,7 +1837,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 331089,
+        "views": 331273,
         "likes": 2133,
         "comments": 618,
         "shares": 0
@@ -1875,7 +1875,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 308225,
+        "views": 308404,
         "likes": 0,
         "comments": 0
       },
@@ -1926,6 +1926,43 @@
       "hasLottery": true
     },
     {
+      "id": "bili-draw-416780915",
+      "date": "2026-11-26",
+      "time": "11:37",
+      "dateTime": "2026-11-26 11:37",
+      "compactDate": "1126",
+      "hour": 11,
+      "stage": {
+        "id": "stage-3",
+        "name": "1.5下半程 & Exe卡池爆发期",
+        "range": "11/20 - 11/30",
+        "badge": "1.5 下半"
+      },
+      "contentType": "音乐上架&EP",
+      "title": "《异环》ExeEP丨Blue light",
+      "body": "互动抽奖 #致电空想迷数# #异环Exe# #异环# \n清清楚楚 冷冷冰冰\n零差错 城市照样运行>>>https://www.bilibili.com/video/BV1AYsq6kE5v/ \n一切照旧 今天什么都没留下\n明天继续 任务启动\n\n超自然都市开放世界RPG《异环》全新版本「致电，空想迷数」现已开启！立刻下载>>>https://www.biligame.com/detail/?id=111795\n\n嘿，你和《异环》好像很有缘！关注并转发本条动态即有机会获得——\n「环石」*500（10名）\n期待你得到这份好运！",
+      "remark": "11:37发布 · 角色专属单曲MV · 含互动抽奖 · 播放/阅读 28.7万",
+      "analysis": "【音乐深度结合策略延续】延续公测期“重点五星角色标配专属单曲”策略，在卡池开启当日 11:00 发布「Exe」角色 EP（播放 28.7万），用听觉记忆巩固角色人设并承接抽卡热度。",
+      "url": "https://www.bilibili.com/opus/1274857378502672392",
+      "altUrls": [],
+      "channel": "B站官方图文",
+      "mediaType": "image",
+      "topics": [
+        "#致电空想迷数#",
+        "#异环Exe#",
+        "#异环#"
+      ],
+      "characters": [
+        "Exe"
+      ],
+      "metrics": {
+        "views": 287020,
+        "likes": 0,
+        "comments": 0
+      },
+      "hasLottery": true
+    },
+    {
       "id": "bili-draw-416790736",
       "date": "2026-11-26",
       "time": "14:03",
@@ -1953,7 +1990,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 334997,
+        "views": 335302,
         "likes": 0,
         "comments": 0
       },
@@ -1975,7 +2012,7 @@
       "contentType": "音乐上架&EP",
       "title": "《异环》Exe Blue light现已上架音乐平台！",
       "body": "《异环》Exe Blue light现已上架音乐平台！\n#致电空想迷数# #异环Exe# #异环#\n清清楚楚 冷冷冰冰\n零差错 城市照样运行\n一切照旧 今天什么都没留下\n明天继续 任务启动\n\n>>>专辑曲目\nBlue light\nBlue light-Instrumental",
-      "remark": "11:29发布 · 全平台流媒体音源上架 · 播放/阅读 20.3万",
+      "remark": "11:29发布 · 全平台流媒体音源上架 · 播放/阅读 20.5万",
       "analysis": "【长尾音频扩散】卡池上线约 6 天后将「Exe」角色单曲同步上架各大音乐流媒体，延长角色话题半衰期并触达站外泛二次元听众。",
       "url": "https://www.bilibili.com/opus/1276710596756111385",
       "altUrls": [],
@@ -1990,7 +2027,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 203429,
+        "views": 204971,
         "likes": 0,
         "comments": 0
       },
