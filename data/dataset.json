@@ -3,17 +3,17 @@
     "game": "《异环》",
     "versionFocus": "1.5版本「致电，空想迷数」",
     "startDate": "2026-11-01",
-    "fetchedAt": "2026-12-04T05:57:06.591Z",
-    "totalPosts": 47,
-    "rawCount": 50,
+    "fetchedAt": "2026-12-04T07:15:37.468Z",
+    "totalPosts": 46,
+    "rawCount": 56,
     "videoCount": 6,
-    "totalVideoViews": 8069339,
+    "totalVideoViews": 8070832,
     "sourceStatus": [
       {
         "name": "B站《异环》官方账号 (UID 3546636978489848)",
         "ok": true,
-        "fetched": 44,
-        "detail": "视频 0 / 图文 41 / 专栏 3 / 实时动态 0"
+        "fetched": 50,
+        "detail": "视频 6 / 图文 41 / 专栏 3 / 实时动态 0"
       },
       {
         "name": "《异环》官方网站公告 (yh.wanmei.com)",
@@ -46,15 +46,15 @@
     "topTopics": [
       {
         "tag": "#异环#",
-        "count": 46
+        "count": 45
       },
       {
         "tag": "#致电空想迷数#",
-        "count": 34
+        "count": 33
       },
       {
         "tag": "#异环Exe#",
-        "count": 14
+        "count": 13
       },
       {
         "tag": "#异环曳尔沐#",
@@ -90,7 +90,7 @@
       "PV&动画短片": 3,
       "皮肤展示": 4,
       "运营类": 18,
-      "音乐上架&EP": 5,
+      "音乐上架&EP": 4,
       "线下&联动": 3,
       "UGC激励": 1,
       "美宣物料": 3,
@@ -104,7 +104,7 @@
       "range": "11/01 - 11/11",
       "badge": "1.5 上半",
       "postCount": 20,
-      "totalViews": 5044002,
+      "totalViews": 5044648,
       "topTypes": [
         "运营类(9)",
         "角色相关(2)",
@@ -141,8 +141,8 @@
       "name": "1.5下半程 & Exe卡池爆发期",
       "range": "11/20 - 11/30",
       "badge": "1.5 下半",
-      "postCount": 16,
-      "totalViews": 3025337,
+      "postCount": 15,
+      "totalViews": 3026184,
       "topTypes": [
         "运营类(7)",
         "角色相关(4)",
@@ -390,7 +390,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 235520,
+        "views": 235525,
         "likes": 0,
         "comments": 0
       },
@@ -427,7 +427,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 215640,
+        "views": 215645,
         "likes": 0,
         "comments": 0
       },
@@ -464,7 +464,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 243996,
+        "views": 244001,
         "likes": 0,
         "comments": 0
       },
@@ -501,7 +501,7 @@
         "真红"
       ],
       "metrics": {
-        "views": 207084,
+        "views": 207089,
         "likes": 0,
         "comments": 0
       },
@@ -540,7 +540,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 257518,
+        "views": 257523,
         "likes": 0,
         "comments": 0,
         "shares": 0
@@ -578,7 +578,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 239741,
+        "views": 239746,
         "likes": 0,
         "comments": 0
       },
@@ -612,7 +612,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 277356,
+        "views": 277363,
         "likes": 0,
         "comments": 0
       },
@@ -649,7 +649,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 219435,
+        "views": 219441,
         "likes": 0,
         "comments": 0
       },
@@ -686,7 +686,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 260674,
+        "views": 260680,
         "likes": 0,
         "comments": 0
       },
@@ -723,7 +723,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 276621,
+        "views": 276627,
         "likes": 0,
         "comments": 0
       },
@@ -765,7 +765,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 2237521,
+        "views": 2237592,
         "likes": 0,
         "comments": 0,
         "duration": "13:45",
@@ -801,7 +801,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 276893,
+        "views": 276899,
         "likes": 0,
         "comments": 0
       },
@@ -839,7 +839,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 361170,
+        "views": 361177,
         "likes": 2649,
         "comments": 728,
         "shares": 0
@@ -877,7 +877,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 288749,
+        "views": 288756,
         "likes": 0,
         "comments": 0
       },
@@ -919,7 +919,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 906825,
+        "views": 907266,
         "likes": 0,
         "comments": 0,
         "duration": "3:45",
@@ -956,7 +956,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 350516,
+        "views": 350526,
         "likes": 0,
         "comments": 0
       },
@@ -997,7 +997,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 1899656,
+        "views": 1899790,
         "likes": 0,
         "comments": 0,
         "duration": "15:47",
@@ -1062,7 +1062,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 383215,
+        "views": 383223,
         "likes": 0,
         "comments": 0
       },
@@ -1099,7 +1099,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 283599,
+        "views": 283606,
         "likes": 0,
         "comments": 0
       },
@@ -1133,7 +1133,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 319635,
+        "views": 319643,
         "likes": 0,
         "comments": 0
       },
@@ -1167,7 +1167,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 291996,
+        "views": 292006,
         "likes": 0,
         "comments": 0
       },
@@ -1203,7 +1203,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 439317,
+        "views": 439349,
         "likes": 0,
         "comments": 0
       },
@@ -1239,7 +1239,7 @@
         "绘莉"
       ],
       "metrics": {
-        "views": 390740,
+        "views": 390779,
         "likes": 0,
         "comments": 0
       },
@@ -1303,7 +1303,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 362075,
+        "views": 362098,
         "likes": 0,
         "comments": 0
       },
@@ -1341,7 +1341,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 550187,
+        "views": 550242,
         "likes": 0,
         "comments": 0,
         "shares": 0
@@ -1377,7 +1377,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 338361,
+        "views": 338406,
         "likes": 0,
         "comments": 0
       },
@@ -1414,7 +1414,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 233202,
+        "views": 233258,
         "likes": 0,
         "comments": 0
       },
@@ -1451,7 +1451,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 288809,
+        "views": 288859,
         "likes": 0,
         "comments": 0
       },
@@ -1473,8 +1473,8 @@
       "contentType": "角色相关",
       "title": "《异环》角色实机战斗丨Exe",
       "body": "互动抽奖 #致电空想迷数# #异环Exe# #异环#\n「权限解锁，开始寻找解法。」 >>>https://www.bilibili.com/video/BV1Nbsq6LE4G/ \n\n超自然都市开放世界RPG《异环》全新版本「致电，空想迷数」现已开启！立刻下载>>>https://www.biligame.com/detail/?id=111795\n\n嘿，你和《异环》好像很有缘！关注并转发本条动态即有机会获得——\n《异环》随机周边*1（10名）\n期待你得到这份好运！",
-      "remark": "11:00发布 · 实机战斗演示视频 · 含互动抽奖 · 播放/阅读 66.8万 · 时长 6:05",
-      "analysis": "【强度与手感定心丸】在卡池开启前 4 天释放「Exe」实机战斗演示（播放 66.8万），精准承接强度党与动作手感关注度，为后续卡池与武器池付费做决策铺垫。",
+      "remark": "11:00发布 · 实机战斗演示视频 · 含互动抽奖 · 播放/阅读 66.9万 · 时长 6:05",
+      "analysis": "【强度与手感定心丸】在卡池开启前 4 天释放「Exe」实机战斗演示（播放 66.9万），精准承接强度党与动作手感关注度，为后续卡池与武器池付费做决策铺垫。",
       "url": "https://www.bilibili.com/video/BV1Nbsq6LE4G",
       "altUrls": [
         {
@@ -1493,7 +1493,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 668415,
+        "views": 668547,
         "likes": 0,
         "comments": 0,
         "duration": "6:05",
@@ -1532,7 +1532,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 234138,
+        "views": 234196,
         "likes": 0,
         "comments": 0
       },
@@ -1569,7 +1569,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 339760,
+        "views": 339820,
         "likes": 0,
         "comments": 0
       },
@@ -1606,7 +1606,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 231009,
+        "views": 231072,
         "likes": 0,
         "comments": 0
       },
@@ -1643,7 +1643,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 196152,
+        "views": 196220,
         "likes": 0,
         "comments": 0
       },
@@ -1680,7 +1680,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 233281,
+        "views": 233350,
         "likes": 0,
         "comments": 0
       },
@@ -1717,7 +1717,7 @@
         "卡厄斯"
       ],
       "metrics": {
-        "views": 282066,
+        "views": 282141,
         "likes": 0,
         "comments": 0
       },
@@ -1759,7 +1759,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 1779730,
+        "views": 1780043,
         "likes": 0,
         "comments": 0,
         "duration": "13:18",
@@ -1798,7 +1798,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 190535,
+        "views": 190635,
         "likes": 0,
         "comments": 0
       },
@@ -1838,7 +1838,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 338787,
+        "views": 338903,
         "likes": 2151,
         "comments": 619,
         "shares": 0
@@ -1876,7 +1876,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 316339,
+        "views": 316461,
         "likes": 0,
         "comments": 0
       },
@@ -1898,8 +1898,8 @@
       "contentType": "音乐上架&EP",
       "title": "《异环》Exe EP丨Blue light",
       "body": "互动抽奖 #致电空想迷数# #异环Exe# #异环# \n清清楚楚 冷冷冰冰\n零差错 城市照样运行>>>https://www.bilibili.com/video/BV1AYsq6kE5v/ \n一切照旧 今天什么都没留下\n明天继续 任务启动\n\n超自然都市开放世界RPG《异环》全新版本「致电，空想迷数」现已开启！立刻下载>>>https://www.biligame.com/detail/?id=111795\n\n嘿，你和《异环》好像很有缘！关注并转发本条动态即有机会获得——\n「环石」*500（10名）\n期待你得到这份好运！",
-      "remark": "11:00发布 · 角色专属单曲MV · 含互动抽奖 · 播放/阅读 57.7万 · 时长 3:20",
-      "analysis": "【音乐深度结合策略延续】延续公测期“重点五星角色标配专属单曲”策略，在卡池开启当日 11:00 发布「Exe」角色 EP（播放 57.7万），用听觉记忆巩固角色人设并承接抽卡热度。",
+      "remark": "11:00发布 · 角色专属单曲MV · 含互动抽奖 · 播放/阅读 57.8万 · 时长 3:20",
+      "analysis": "【音乐深度结合策略延续】延续公测期“重点五星角色标配专属单曲”策略，在卡池开启当日 11:00 发布「Exe」角色 EP（播放 57.8万），用听觉记忆巩固角色人设并承接抽卡热度。",
       "url": "https://www.bilibili.com/video/BV1AYsq6kE5v",
       "altUrls": [
         {
@@ -1918,48 +1918,11 @@
         "Exe"
       ],
       "metrics": {
-        "views": 577192,
+        "views": 577594,
         "likes": 0,
         "comments": 0,
         "duration": "3:20",
         "shares": 0
-      },
-      "hasLottery": true
-    },
-    {
-      "id": "bili-draw-416780915",
-      "date": "2026-11-26",
-      "time": "11:37",
-      "dateTime": "2026-11-26 11:37",
-      "compactDate": "1126",
-      "hour": 11,
-      "stage": {
-        "id": "stage-3",
-        "name": "1.5下半程 & Exe卡池爆发期",
-        "range": "11/20 - 11/30",
-        "badge": "1.5 下半"
-      },
-      "contentType": "音乐上架&EP",
-      "title": "《异环》ExeEP丨Blue light",
-      "body": "互动抽奖 #致电空想迷数# #异环Exe# #异环# \n清清楚楚 冷冷冰冰\n零差错 城市照样运行>>>https://www.bilibili.com/video/BV1AYsq6kE5v/ \n一切照旧 今天什么都没留下\n明天继续 任务启动\n\n超自然都市开放世界RPG《异环》全新版本「致电，空想迷数」现已开启！立刻下载>>>https://www.biligame.com/detail/?id=111795\n\n嘿，你和《异环》好像很有缘！关注并转发本条动态即有机会获得——\n「环石」*500（10名）\n期待你得到这份好运！",
-      "remark": "11:37发布 · 角色专属单曲MV · 含互动抽奖 · 播放/阅读 29.7万",
-      "analysis": "【音乐深度结合策略延续】延续公测期“重点五星角色标配专属单曲”策略，在卡池开启当日 11:00 发布「Exe」角色 EP（播放 29.7万），用听觉记忆巩固角色人设并承接抽卡热度。",
-      "url": "https://www.bilibili.com/opus/1274857378502672392",
-      "altUrls": [],
-      "channel": "B站官方图文",
-      "mediaType": "image",
-      "topics": [
-        "#致电空想迷数#",
-        "#异环Exe#",
-        "#异环#"
-      ],
-      "characters": [
-        "Exe"
-      ],
-      "metrics": {
-        "views": 297277,
-        "likes": 0,
-        "comments": 0
       },
       "hasLottery": true
     },
@@ -1991,7 +1954,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 348848,
+        "views": 349039,
         "likes": 0,
         "comments": 0
       },
@@ -2028,7 +1991,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 282719,
+        "views": 283210,
         "likes": 0,
         "comments": 0
       },
@@ -2050,7 +2013,7 @@
       "contentType": "常规物料",
       "title": "《异环》同人创作指引1.0",
       "body": "生效日：2026年12月2日 各位亲爱的鉴定师： 欢迎来到海特洛！我们注意到，大量创作者正以自己的方式记录这座城市。 为丰富《异环》（以下简称“本游戏”）玩家社区生态，鼓励优质原创同人内容产出，让更多玩家了解、喜爱本游戏，《异环》运营方（以下称 “我们”或 “官方”）制定《<异环>同人创作指引 1.0》（“本指引”）。 本指引是我们面向个人创作者和非法人团体公开的许可说明：在规则允许范围内，您可基于官方素材和游戏内容做二次创作，我们不就该范围内的使用向您主张知识产权侵权。该许可为非独占、附条件许可，不构成",
-      "remark": "10:36发布 · 播放/阅读 32.9万 · 评论 1,251",
+      "remark": "10:36发布 · 播放/阅读 33.1万 · 评论 1,251",
       "analysis": "【常规物料常规宣发】配合 1.5 版本「致电，空想迷数」节奏发布，承担信息触达与社区活跃维稳作用。",
       "url": "https://www.bilibili.com/read/cv54185253",
       "altUrls": [],
@@ -2059,8 +2022,8 @@
       "topics": [],
       "characters": [],
       "metrics": {
-        "views": 328830,
-        "likes": 3324,
+        "views": 330736,
+        "likes": 3329,
         "comments": 1251
       },
       "hasLottery": false
@@ -2081,7 +2044,7 @@
       "contentType": "常规物料",
       "title": "《异环》1.6版本前瞻特别节目丨开播预告",
       "body": "#异环# #异环1.6版本前瞻# #绯愿的终幕曲#\n《异环》1.6版本「绯愿的终幕曲」前瞻特别节目将于2026年12月9日19:30正式播出，欢迎鉴定师届时前往观看！>>>https://live.bilibili.com/1890951177\n\n嘿，你和《异环》好像很有缘！立即预约前瞻特别节目即有机会获得——\n《异环》随机周边*1（50名）\n期待你得到这份好运！",
-      "remark": "17:00发布 · 播放/阅读 29.1万",
+      "remark": "17:00发布 · 播放/阅读 29.5万",
       "analysis": "【常规物料常规宣发】配合 1.5 版本「致电，空想迷数」节奏发布，承担信息触达与社区活跃维稳作用。",
       "url": "https://www.bilibili.com/opus/1277538030842806329",
       "altUrls": [],
@@ -2094,7 +2057,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 291127,
+        "views": 294755,
         "likes": 0,
         "comments": 0
       },
