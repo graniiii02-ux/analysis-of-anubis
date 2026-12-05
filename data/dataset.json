@@ -3,11 +3,11 @@
     "game": "《异环》",
     "versionFocus": "1.5版本「致电，空想迷数」",
     "startDate": "2026-11-01",
-    "fetchedAt": "2026-12-05T16:45:31.040Z",
+    "fetchedAt": "2026-12-05T17:43:37.070Z",
     "totalPosts": 46,
-    "rawCount": 50,
+    "rawCount": 56,
     "videoCount": 6,
-    "totalVideoViews": 8096743,
+    "totalVideoViews": 8097392,
     "sourceStatus": [
       {
         "name": "B站《异环》官方账号 (UID 3546636978489848)",
@@ -18,8 +18,8 @@
       {
         "name": "《异环》官方网站公告 (yh.wanmei.com)",
         "ok": true,
-        "fetched": 0,
-        "detail": "公告 0 条"
+        "fetched": 6,
+        "detail": "公告 6 条"
       }
     ]
   },
@@ -46,7 +46,7 @@
     "topTopics": [
       {
         "tag": "#异环#",
-        "count": 43
+        "count": 45
       },
       {
         "tag": "#致电空想迷数#",
@@ -104,7 +104,7 @@
       "range": "11/01 - 11/11",
       "badge": "1.5 上半",
       "postCount": 20,
-      "totalViews": 5057046,
+      "totalViews": 5057399,
       "topTypes": [
         "运营类(9)",
         "角色相关(2)",
@@ -142,7 +142,7 @@
       "range": "11/20 - 11/30",
       "badge": "1.5 下半",
       "postCount": 15,
-      "totalViews": 3039697,
+      "totalViews": 3039993,
       "topTypes": [
         "运营类(7)",
         "角色相关(4)",
@@ -390,7 +390,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 235757,
+        "views": 235770,
         "likes": 0,
         "comments": 0
       },
@@ -427,7 +427,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 215876,
+        "views": 215887,
         "likes": 0,
         "comments": 0
       },
@@ -464,7 +464,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 244236,
+        "views": 244249,
         "likes": 0,
         "comments": 0
       },
@@ -501,7 +501,7 @@
         "真红"
       ],
       "metrics": {
-        "views": 207319,
+        "views": 207330,
         "likes": 0,
         "comments": 0
       },
@@ -526,7 +526,12 @@
       "remark": "10:21发布 · 版本更新前资源预载 · 播放/阅读 25.8万",
       "analysis": "【开服留存保障】提前 48 小时开放 PC 端资源预载，削峰填谷降低更新日下载流失，确保版本首日活跃顺利冲高。",
       "url": "https://www.bilibili.com/opus/1266302804364886017",
-      "altUrls": [],
+      "altUrls": [
+        {
+          "channel": "官方网站公告",
+          "url": "https://yh.wanmei.com/news/gamebroad/20261103/264859.html"
+        }
+      ],
       "channel": "B站官方图文",
       "mediaType": "image",
       "topics": [
@@ -535,9 +540,10 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 257742,
+        "views": 257754,
         "likes": 0,
-        "comments": 0
+        "comments": 0,
+        "shares": 0
       },
       "hasLottery": false
     },
@@ -572,7 +578,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 240002,
+        "views": 240016,
         "likes": 0,
         "comments": 0
       },
@@ -606,7 +612,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 277640,
+        "views": 277657,
         "likes": 0,
         "comments": 0
       },
@@ -643,7 +649,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 219758,
+        "views": 219774,
         "likes": 0,
         "comments": 0
       },
@@ -680,7 +686,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 261008,
+        "views": 261024,
         "likes": 0,
         "comments": 0
       },
@@ -717,7 +723,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 276971,
+        "views": 276988,
         "likes": 0,
         "comments": 0
       },
@@ -759,7 +765,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 2239327,
+        "views": 2239388,
         "likes": 0,
         "comments": 0,
         "duration": "13:45",
@@ -795,7 +801,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 277244,
+        "views": 277260,
         "likes": 0,
         "comments": 0
       },
@@ -820,15 +826,23 @@
       "remark": "12:00发布 · 播放/阅读 36.2万 · 评论 729",
       "analysis": "【版本切换节点公告】明确停服维护窗口、玩法临时关闭说明与更新内容清单，属于标准运营保障动作，评论区也是收集玩家版本舆情的核心入口。",
       "url": "https://www.bilibili.com/read/cv53751888",
-      "altUrls": [],
+      "altUrls": [
+        {
+          "channel": "官方网站公告",
+          "url": "https://yh.wanmei.com/news/gamebroad/20261104/264869.html"
+        }
+      ],
       "channel": "B站官方专栏",
       "mediaType": "article",
-      "topics": [],
+      "topics": [
+        "#异环#"
+      ],
       "characters": [],
       "metrics": {
-        "views": 361509,
+        "views": 361524,
         "likes": 2649,
-        "comments": 729
+        "comments": 729,
+        "shares": 0
       },
       "hasLottery": false
     },
@@ -863,7 +877,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 289115,
+        "views": 289131,
         "likes": 0,
         "comments": 0
       },
@@ -905,7 +919,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 915622,
+        "views": 915838,
         "likes": 0,
         "comments": 0,
         "duration": "3:45",
@@ -942,7 +956,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 350912,
+        "views": 350929,
         "likes": 0,
         "comments": 0
       },
@@ -983,7 +997,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 1902097,
+        "views": 1902173,
         "likes": 0,
         "comments": 0,
         "duration": "15:47",
@@ -1048,7 +1062,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 383629,
+        "views": 383650,
         "likes": 0,
         "comments": 0
       },
@@ -1085,7 +1099,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 284123,
+        "views": 284147,
         "likes": 0,
         "comments": 0
       },
@@ -1119,7 +1133,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 320173,
+        "views": 320197,
         "likes": 0,
         "comments": 0
       },
@@ -1153,7 +1167,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 292572,
+        "views": 292597,
         "likes": 0,
         "comments": 0
       },
@@ -1189,7 +1203,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 440578,
+        "views": 440616,
         "likes": 0,
         "comments": 0
       },
@@ -1225,7 +1239,7 @@
         "绘莉"
       ],
       "metrics": {
-        "views": 392045,
+        "views": 392086,
         "likes": 0,
         "comments": 0
       },
@@ -1289,7 +1303,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 362997,
+        "views": 363025,
         "likes": 0,
         "comments": 0
       },
@@ -1314,7 +1328,12 @@
       "remark": "14:45发布 · TGA 2026「年度最佳移动游戏」提名 · 播放/阅读 55.2万",
       "analysis": "【高含金量破圈背书】借势 TGA 2026「年度最佳移动游戏」提名发布官方答谢，是 11 月最具行业影响力的公关节点，既提振存量玩家自豪感，又为海外/泛游戏圈带来强信任背书。",
       "url": "https://www.bilibili.com/opus/1271936957509795865",
-      "altUrls": [],
+      "altUrls": [
+        {
+          "channel": "官方网站公告",
+          "url": "https://yh.wanmei.com/news/gamebroad/20261118/265104.html"
+        }
+      ],
       "channel": "B站官方图文",
       "mediaType": "image",
       "topics": [
@@ -1322,9 +1341,10 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 551801,
+        "views": 551851,
         "likes": 0,
-        "comments": 0
+        "comments": 0,
+        "shares": 0
       },
       "hasLottery": false
     },
@@ -1357,7 +1377,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 339759,
+        "views": 339805,
         "likes": 0,
         "comments": 0
       },
@@ -1394,7 +1414,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 234716,
+        "views": 234762,
         "likes": 0,
         "comments": 0
       },
@@ -1431,7 +1451,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 290207,
+        "views": 290251,
         "likes": 0,
         "comments": 0
       },
@@ -1473,7 +1493,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 670542,
+        "views": 670572,
         "likes": 0,
         "comments": 0,
         "duration": "6:05",
@@ -1512,7 +1532,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 235672,
+        "views": 235721,
         "likes": 0,
         "comments": 0
       },
@@ -1549,7 +1569,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 341388,
+        "views": 341440,
         "likes": 0,
         "comments": 0
       },
@@ -1586,7 +1606,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 232666,
+        "views": 232722,
         "likes": 0,
         "comments": 0
       },
@@ -1623,7 +1643,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 197856,
+        "views": 197912,
         "likes": 0,
         "comments": 0
       },
@@ -1660,7 +1680,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 235096,
+        "views": 235159,
         "likes": 0,
         "comments": 0
       },
@@ -1697,7 +1717,7 @@
         "卡厄斯"
       ],
       "metrics": {
-        "views": 284076,
+        "views": 284151,
         "likes": 0,
         "comments": 0
       },
@@ -1739,7 +1759,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 1785281,
+        "views": 1785400,
         "likes": 0,
         "comments": 0,
         "duration": "13:18",
@@ -1778,7 +1798,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 193202,
+        "views": 193289,
         "likes": 0,
         "comments": 0
       },
@@ -1803,17 +1823,25 @@
       "remark": "12:00发布 · 版本/卡池切换停服维护 · 播放/阅读 34.2万 · 评论 619",
       "analysis": "【版本切换节点公告】明确停服维护窗口、玩法临时关闭说明与更新内容清单，属于标准运营保障动作，评论区也是收集玩家版本舆情的核心入口。",
       "url": "https://www.bilibili.com/read/cv54076884",
-      "altUrls": [],
+      "altUrls": [
+        {
+          "channel": "官方网站公告",
+          "url": "https://yh.wanmei.com/news/gamebroad/20261125/265226.html"
+        }
+      ],
       "channel": "B站官方专栏",
       "mediaType": "article",
-      "topics": [],
+      "topics": [
+        "#异环#"
+      ],
       "characters": [
         "曳尔沐"
       ],
       "metrics": {
-        "views": 341887,
+        "views": 341982,
         "likes": 2162,
-        "comments": 619
+        "comments": 619,
+        "shares": 0
       },
       "hasLottery": false
     },
@@ -1848,7 +1876,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 319614,
+        "views": 319716,
         "likes": 0,
         "comments": 0
       },
@@ -1890,7 +1918,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 583874,
+        "views": 584021,
         "likes": 0,
         "comments": 0,
         "duration": "3:20",
@@ -1926,7 +1954,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 353694,
+        "views": 353827,
         "likes": 0,
         "comments": 0
       },
@@ -1963,7 +1991,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 294161,
+        "views": 294446,
         "likes": 0,
         "comments": 0
       },
@@ -1985,7 +2013,7 @@
       "contentType": "常规物料",
       "title": "《异环》同人创作指引1.0",
       "body": "生效日：2026年12月2日 各位亲爱的鉴定师： 欢迎来到海特洛！我们注意到，大量创作者正以自己的方式记录这座城市。 为丰富《异环》（以下简称“本游戏”）玩家社区生态，鼓励优质原创同人内容产出，让更多玩家了解、喜爱本游戏，《异环》运营方（以下称 “我们”或 “官方”）制定《<异环>同人创作指引 1.0》（“本指引”）。 本指引是我们面向个人创作者和非法人团体公开的许可说明：在规则允许范围内，您可基于官方素材和游戏内容做二次创作，我们不就该范围内的使用向您主张知识产权侵权。该许可为非独占、附条件许可，不构成",
-      "remark": "10:36发布 · 播放/阅读 36.6万 · 评论 1,280",
+      "remark": "10:36发布 · 播放/阅读 36.7万 · 评论 1,280",
       "analysis": "【常规物料常规宣发】配合 1.5 版本「致电，空想迷数」节奏发布，承担信息触达与社区活跃维稳作用。",
       "url": "https://www.bilibili.com/read/cv54185253",
       "altUrls": [],
@@ -1994,8 +2022,8 @@
       "topics": [],
       "characters": [],
       "metrics": {
-        "views": 365848,
-        "likes": 3461,
+        "views": 366607,
+        "likes": 3469,
         "comments": 1280
       },
       "hasLottery": false
@@ -2016,7 +2044,7 @@
       "contentType": "常规物料",
       "title": "《异环》1.6版本前瞻特别节目丨开播预告",
       "body": "#异环# #异环1.6版本前瞻# #绯愿的终幕曲#\n《异环》1.6版本「绯愿的终幕曲」前瞻特别节目将于2026年12月9日19:30正式播出，欢迎鉴定师届时前往观看！>>>https://live.bilibili.com/1890951177\n\n嘿，你和《异环》好像很有缘！立即预约前瞻特别节目即有机会获得——\n《异环》随机周边*1（50名）\n期待你得到这份好运！",
-      "remark": "17:00发布 · 播放/阅读 35.6万",
+      "remark": "17:00发布 · 播放/阅读 35.7万",
       "analysis": "【常规物料常规宣发】配合 1.5 版本「致电，空想迷数」节奏发布，承担信息触达与社区活跃维稳作用。",
       "url": "https://www.bilibili.com/opus/1277538030842806329",
       "altUrls": [],
@@ -2029,7 +2057,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 355768,
+        "views": 357119,
         "likes": 0,
         "comments": 0
       },
