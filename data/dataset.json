@@ -3,11 +3,11 @@
     "game": "《异环》",
     "versionFocus": "1.5版本「致电，空想迷数」",
     "startDate": "2026-11-01",
-    "fetchedAt": "2026-12-04T23:51:06.825Z",
+    "fetchedAt": "2026-12-05T01:08:54.714Z",
     "totalPosts": 46,
     "rawCount": 56,
     "videoCount": 6,
-    "totalVideoViews": 8081172,
+    "totalVideoViews": 8081913,
     "sourceStatus": [
       {
         "name": "B站《异环》官方账号 (UID 3546636978489848)",
@@ -104,7 +104,7 @@
       "range": "11/01 - 11/11",
       "badge": "1.5 上半",
       "postCount": 20,
-      "totalViews": 5049618,
+      "totalViews": 5049962,
       "topTypes": [
         "运营类(9)",
         "角色相关(2)",
@@ -142,7 +142,7 @@
       "range": "11/20 - 11/30",
       "badge": "1.5 下半",
       "postCount": 15,
-      "totalViews": 3031554,
+      "totalViews": 3031951,
       "topTypes": [
         "运营类(7)",
         "角色相关(4)",
@@ -390,7 +390,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 235627,
+        "views": 235629,
         "likes": 0,
         "comments": 0
       },
@@ -427,7 +427,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 215752,
+        "views": 215754,
         "likes": 0,
         "comments": 0
       },
@@ -464,7 +464,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 244107,
+        "views": 244109,
         "likes": 0,
         "comments": 0
       },
@@ -501,7 +501,7 @@
         "真红"
       ],
       "metrics": {
-        "views": 207193,
+        "views": 207195,
         "likes": 0,
         "comments": 0
       },
@@ -540,7 +540,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 257621,
+        "views": 257623,
         "likes": 0,
         "comments": 0,
         "shares": 0
@@ -578,7 +578,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 239863,
+        "views": 239865,
         "likes": 0,
         "comments": 0
       },
@@ -612,7 +612,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 277492,
+        "views": 277494,
         "likes": 0,
         "comments": 0
       },
@@ -649,7 +649,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 219572,
+        "views": 219575,
         "likes": 0,
         "comments": 0
       },
@@ -686,7 +686,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 260817,
+        "views": 260822,
         "likes": 0,
         "comments": 0
       },
@@ -723,7 +723,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 276774,
+        "views": 276778,
         "likes": 0,
         "comments": 0
       },
@@ -765,7 +765,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 2238268,
+        "views": 2238322,
         "likes": 0,
         "comments": 0,
         "duration": "13:45",
@@ -801,7 +801,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 277050,
+        "views": 277054,
         "likes": 0,
         "comments": 0
       },
@@ -839,7 +839,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 361318,
+        "views": 361321,
         "likes": 2649,
         "comments": 728,
         "shares": 0
@@ -877,7 +877,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 288909,
+        "views": 288914,
         "likes": 0,
         "comments": 0
       },
@@ -919,7 +919,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 910595,
+        "views": 910828,
         "likes": 0,
         "comments": 0,
         "duration": "3:45",
@@ -956,7 +956,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 350695,
+        "views": 350704,
         "likes": 0,
         "comments": 0
       },
@@ -997,7 +997,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 1900755,
+        "views": 1900812,
         "likes": 0,
         "comments": 0,
         "duration": "15:47",
@@ -1062,7 +1062,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 383397,
+        "views": 383404,
         "likes": 0,
         "comments": 0
       },
@@ -1099,7 +1099,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 283811,
+        "views": 283820,
         "likes": 0,
         "comments": 0
       },
@@ -1133,7 +1133,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 319849,
+        "views": 319861,
         "likes": 0,
         "comments": 0
       },
@@ -1167,7 +1167,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 292228,
+        "views": 292240,
         "likes": 0,
         "comments": 0
       },
@@ -1203,7 +1203,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 439875,
+        "views": 439901,
         "likes": 0,
         "comments": 0
       },
@@ -1239,7 +1239,7 @@
         "绘莉"
       ],
       "metrics": {
-        "views": 391326,
+        "views": 391353,
         "likes": 0,
         "comments": 0
       },
@@ -1303,7 +1303,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 362479,
+        "views": 362498,
         "likes": 0,
         "comments": 0
       },
@@ -1341,7 +1341,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 550938,
+        "views": 550968,
         "likes": 0,
         "comments": 0,
         "shares": 0
@@ -1377,7 +1377,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 338998,
+        "views": 339026,
         "likes": 0,
         "comments": 0
       },
@@ -1414,7 +1414,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 233909,
+        "views": 233942,
         "likes": 0,
         "comments": 0
       },
@@ -1451,7 +1451,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 289438,
+        "views": 289467,
         "likes": 0,
         "comments": 0
       },
@@ -1493,7 +1493,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 669339,
+        "views": 669406,
         "likes": 0,
         "comments": 0,
         "duration": "6:05",
@@ -1532,7 +1532,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 234852,
+        "views": 234889,
         "likes": 0,
         "comments": 0
       },
@@ -1569,7 +1569,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 340519,
+        "views": 340556,
         "likes": 0,
         "comments": 0
       },
@@ -1606,7 +1606,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 231779,
+        "views": 231813,
         "likes": 0,
         "comments": 0
       },
@@ -1643,7 +1643,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 196949,
+        "views": 196983,
         "likes": 0,
         "comments": 0
       },
@@ -1680,7 +1680,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 234133,
+        "views": 234169,
         "likes": 0,
         "comments": 0
       },
@@ -1717,7 +1717,7 @@
         "卡厄斯"
       ],
       "metrics": {
-        "views": 283015,
+        "views": 283056,
         "likes": 0,
         "comments": 0
       },
@@ -1759,7 +1759,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 1782089,
+        "views": 1782235,
         "likes": 0,
         "comments": 0,
         "duration": "13:18",
@@ -1798,7 +1798,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 191810,
+        "views": 191865,
         "likes": 0,
         "comments": 0
       },
@@ -1838,8 +1838,8 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 340307,
-        "likes": 2155,
+        "views": 340347,
+        "likes": 2156,
         "comments": 619,
         "shares": 0
       },
@@ -1876,7 +1876,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 317955,
+        "views": 318018,
         "likes": 0,
         "comments": 0
       },
@@ -1918,7 +1918,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 580126,
+        "views": 580310,
         "likes": 0,
         "comments": 0,
         "duration": "3:20",
@@ -1954,7 +1954,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 351315,
+        "views": 351417,
         "likes": 0,
         "comments": 0
       },
@@ -1991,7 +1991,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 288826,
+        "views": 289078,
         "likes": 0,
         "comments": 0
       },
@@ -2013,7 +2013,7 @@
       "contentType": "常规物料",
       "title": "《异环》同人创作指引1.0",
       "body": "生效日：2026年12月2日 各位亲爱的鉴定师： 欢迎来到海特洛！我们注意到，大量创作者正以自己的方式记录这座城市。 为丰富《异环》（以下简称“本游戏”）玩家社区生态，鼓励优质原创同人内容产出，让更多玩家了解、喜爱本游戏，《异环》运营方（以下称 “我们”或 “官方”）制定《<异环>同人创作指引 1.0》（“本指引”）。 本指引是我们面向个人创作者和非法人团体公开的许可说明：在规则允许范围内，您可基于官方素材和游戏内容做二次创作，我们不就该范围内的使用向您主张知识产权侵权。该许可为非独占、附条件许可，不构成",
-      "remark": "10:36发布 · 播放/阅读 34.8万 · 评论 1,263",
+      "remark": "10:36发布 · 播放/阅读 34.9万 · 评论 1,264",
       "analysis": "【常规物料常规宣发】配合 1.5 版本「致电，空想迷数」节奏发布，承担信息触达与社区活跃维稳作用。",
       "url": "https://www.bilibili.com/read/cv54185253",
       "altUrls": [],
@@ -2022,9 +2022,9 @@
       "topics": [],
       "characters": [],
       "metrics": {
-        "views": 348353,
-        "likes": 3398,
-        "comments": 1263
+        "views": 349048,
+        "likes": 3401,
+        "comments": 1264
       },
       "hasLottery": false
     },
@@ -2044,7 +2044,7 @@
       "contentType": "常规物料",
       "title": "《异环》1.6版本前瞻特别节目丨开播预告",
       "body": "#异环# #异环1.6版本前瞻# #绯愿的终幕曲#\n《异环》1.6版本「绯愿的终幕曲」前瞻特别节目将于2026年12月9日19:30正式播出，欢迎鉴定师届时前往观看！>>>https://live.bilibili.com/1890951177\n\n嘿，你和《异环》好像很有缘！立即预约前瞻特别节目即有机会获得——\n《异环》随机周边*1（50名）\n期待你得到这份好运！",
-      "remark": "17:00发布 · 播放/阅读 32.6万",
+      "remark": "17:00发布 · 播放/阅读 32.8万",
       "analysis": "【常规物料常规宣发】配合 1.5 版本「致电，空想迷数」节奏发布，承担信息触达与社区活跃维稳作用。",
       "url": "https://www.bilibili.com/opus/1277538030842806329",
       "altUrls": [],
@@ -2057,7 +2057,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 326396,
+        "views": 327712,
         "likes": 0,
         "comments": 0
       },
