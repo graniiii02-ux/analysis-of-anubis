@@ -3,17 +3,17 @@
     "game": "《异环》",
     "versionFocus": "1.5版本「致电，空想迷数」",
     "startDate": "2026-11-01",
-    "fetchedAt": "2026-12-24T11:41:04.996Z",
-    "totalPosts": 84,
-    "rawCount": 101,
+    "fetchedAt": "2026-12-24T12:47:39.702Z",
+    "totalPosts": 85,
+    "rawCount": 102,
     "videoCount": 13,
-    "totalVideoViews": 16709436,
+    "totalVideoViews": 16710979,
     "sourceStatus": [
       {
         "name": "B站《异环》官方账号 (UID 3546636978489848)",
         "ok": true,
-        "fetched": 92,
-        "detail": "视频 13 / 图文 75 / 专栏 4 / 实时动态 0"
+        "fetched": 93,
+        "detail": "视频 13 / 图文 76 / 专栏 4 / 实时动态 0"
       },
       {
         "name": "《异环》官方网站公告 (yh.wanmei.com)",
@@ -46,7 +46,7 @@
     "topTopics": [
       {
         "tag": "#异环#",
-        "count": 80
+        "count": 81
       },
       {
         "tag": "#致电空想迷数#",
@@ -94,7 +94,7 @@
       "线下&联动": 4,
       "UGC激励": 2,
       "美宣物料": 3,
-      "常规物料": 16
+      "常规物料": 17
     }
   },
   "stageSummaries": [
@@ -104,7 +104,7 @@
       "range": "11/01 - 11/11",
       "badge": "1.5 上半",
       "postCount": 20,
-      "totalViews": 5164466,
+      "totalViews": 5164656,
       "topTypes": [
         "运营类(9)",
         "角色相关(2)",
@@ -142,7 +142,7 @@
       "range": "11/20 - 11/30",
       "badge": "1.5 下半",
       "postCount": 15,
-      "totalViews": 3108089,
+      "totalViews": 3108198,
       "topTypes": [
         "运营类(7)",
         "角色相关(4)",
@@ -160,16 +160,16 @@
       "name": "12月及后续版本动态期",
       "range": "12/01 起",
       "badge": "最新动态",
-      "postCount": 41,
-      "totalViews": 8436881,
+      "postCount": 42,
+      "totalViews": 8438125,
       "topTypes": [
-        "常规物料(16)",
+        "常规物料(17)",
         "运营类(10)",
         "音乐上架&EP(4)"
       ],
-      "summary": "本阶段共监测到 41 条官方社媒动态，核心内容集中在 常规物料(16)、运营类(10)、音乐上架&EP(4)，延续《异环》“角色核心+音乐结合+皮肤商业化”的宣发打法。",
+      "summary": "本阶段共监测到 42 条官方社媒动态，核心内容集中在 常规物料(17)、运营类(10)、音乐上架&EP(4)，延续《异环》“角色核心+音乐结合+皮肤商业化”的宣发打法。",
       "highlights": [
-        "阶段主力类型：常规物料(16) / 运营类(10) / 音乐上架&EP(4)",
+        "阶段主力类型：常规物料(17) / 运营类(10) / 音乐上架&EP(4)",
         "最新动态日期：2026-12-24"
       ]
     }
@@ -391,7 +391,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 238023,
+        "views": 238026,
         "likes": 0,
         "comments": 0
       },
@@ -428,7 +428,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 218033,
+        "views": 218035,
         "likes": 0,
         "comments": 0
       },
@@ -465,7 +465,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 246498,
+        "views": 246500,
         "likes": 0,
         "comments": 0
       },
@@ -502,7 +502,7 @@
         "真红"
       ],
       "metrics": {
-        "views": 209647,
+        "views": 209650,
         "likes": 0,
         "comments": 0
       },
@@ -536,7 +536,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 259999,
+        "views": 260001,
         "likes": 0,
         "comments": 0
       },
@@ -573,7 +573,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 242623,
+        "views": 242626,
         "likes": 0,
         "comments": 0
       },
@@ -607,7 +607,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 280430,
+        "views": 280435,
         "likes": 0,
         "comments": 0
       },
@@ -644,7 +644,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 222682,
+        "views": 222690,
         "likes": 0,
         "comments": 0
       },
@@ -681,7 +681,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 264079,
+        "views": 264085,
         "likes": 0,
         "comments": 0
       },
@@ -718,7 +718,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 280105,
+        "views": 280110,
         "likes": 0,
         "comments": 0
       },
@@ -760,7 +760,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 2255689,
+        "views": 2255717,
         "likes": 0,
         "comments": 0,
         "duration": "13:45",
@@ -796,7 +796,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 280411,
+        "views": 280416,
         "likes": 0,
         "comments": 0
       },
@@ -834,7 +834,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 365073,
+        "views": 365082,
         "likes": 2655,
         "comments": 730,
         "shares": 0
@@ -857,7 +857,7 @@
       "contentType": "皮肤展示",
       "title": "海特洛衣橱 | 曳尔沐时装展示",
       "body": "#致电空想迷数# #异环曳尔沐# #异环#\n「像这样的好天气，就该出去玩上满满当当的一整天，对吧！」 \n\n超自然都市开放世界RPG《异环》全新版本「致电，空想迷数」将于11月5日更新后正式开启！预下载现已开启！>>>https://www.biligame.com/detail/?id=111795",
-      "remark": "18:00发布 · 时装衣橱截图&GIF展示 · 播放/阅读 29.2万",
+      "remark": "18:00发布 · 时装衣橱截图&GIF展示 · 播放/阅读 29.3万",
       "analysis": "【皮肤转化临门一脚】通过局内多角度截图与动态展示呈现「曳尔沐」时装细节，与此前发布的皮肤美宣 KV 形成“概念种草→实机验货”的双段商业化转化。",
       "url": "https://www.bilibili.com/opus/1266792016178577426",
       "altUrls": [],
@@ -872,7 +872,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 292499,
+        "views": 292504,
         "likes": 0,
         "comments": 0
       },
@@ -914,7 +914,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 990131,
+        "views": 990268,
         "likes": 0,
         "comments": 0,
         "duration": "3:45",
@@ -951,7 +951,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 354433,
+        "views": 354438,
         "likes": 0,
         "comments": 0
       },
@@ -992,7 +992,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 1918646,
+        "views": 1918671,
         "likes": 0,
         "comments": 0,
         "duration": "15:47",
@@ -1057,7 +1057,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 387270,
+        "views": 387275,
         "likes": 0,
         "comments": 0
       },
@@ -1094,7 +1094,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 288383,
+        "views": 288387,
         "likes": 0,
         "comments": 0
       },
@@ -1128,7 +1128,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 324437,
+        "views": 324443,
         "likes": 0,
         "comments": 0
       },
@@ -1162,7 +1162,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 297113,
+        "views": 297118,
         "likes": 0,
         "comments": 0
       },
@@ -1198,7 +1198,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 449767,
+        "views": 449773,
         "likes": 0,
         "comments": 0
       },
@@ -1234,7 +1234,7 @@
         "绘莉"
       ],
       "metrics": {
-        "views": 401114,
+        "views": 401120,
         "likes": 0,
         "comments": 0
       },
@@ -1298,7 +1298,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 369231,
+        "views": 369237,
         "likes": 0,
         "comments": 0
       },
@@ -1336,7 +1336,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 562181,
+        "views": 562186,
         "likes": 0,
         "comments": 0,
         "shares": 0
@@ -1372,7 +1372,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 348647,
+        "views": 348653,
         "likes": 0,
         "comments": 0
       },
@@ -1409,7 +1409,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 244597,
+        "views": 244604,
         "likes": 0,
         "comments": 0
       },
@@ -1446,7 +1446,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 299295,
+        "views": 299300,
         "likes": 0,
         "comments": 0
       },
@@ -1488,7 +1488,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 683252,
+        "views": 683258,
         "likes": 0,
         "comments": 0,
         "duration": "6:05",
@@ -1527,7 +1527,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 245894,
+        "views": 245900,
         "likes": 0,
         "comments": 0
       },
@@ -1564,7 +1564,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 352210,
+        "views": 352217,
         "likes": 0,
         "comments": 0
       },
@@ -1601,7 +1601,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 243817,
+        "views": 243825,
         "likes": 0,
         "comments": 0
       },
@@ -1638,7 +1638,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 209374,
+        "views": 209380,
         "likes": 0,
         "comments": 0
       },
@@ -1675,7 +1675,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 247245,
+        "views": 247253,
         "likes": 0,
         "comments": 0
       },
@@ -1712,7 +1712,7 @@
         "卡厄斯"
       ],
       "metrics": {
-        "views": 297131,
+        "views": 297138,
         "likes": 0,
         "comments": 0
       },
@@ -1754,7 +1754,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 1811947,
+        "views": 1811982,
         "likes": 0,
         "comments": 0,
         "duration": "13:18",
@@ -1793,7 +1793,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 209772,
+        "views": 209779,
         "likes": 0,
         "comments": 0
       },
@@ -1833,7 +1833,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 361133,
+        "views": 361139,
         "likes": 2181,
         "comments": 622,
         "shares": 0
@@ -1871,7 +1871,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 338943,
+        "views": 338950,
         "likes": 0,
         "comments": 0
       },
@@ -1913,7 +1913,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 612890,
+        "views": 612958,
         "likes": 0,
         "comments": 0,
         "duration": "3:20",
@@ -1949,7 +1949,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 379791,
+        "views": 379798,
         "likes": 0,
         "comments": 0
       },
@@ -1986,7 +1986,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 340140,
+        "views": 340147,
         "likes": 0,
         "comments": 0
       },
@@ -2017,7 +2017,7 @@
       "topics": [],
       "characters": [],
       "metrics": {
-        "views": 467716,
+        "views": 467727,
         "likes": 3681,
         "comments": 1320
       },
@@ -2052,7 +2052,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 528180,
+        "views": 528189,
         "likes": 0,
         "comments": 0
       },
@@ -2094,7 +2094,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 1367099,
+        "views": 1367163,
         "likes": 0,
         "comments": 0,
         "duration": "6:07",
@@ -2140,7 +2140,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 840166,
+        "views": 840222,
         "likes": 0,
         "comments": 0,
         "duration": "37:38",
@@ -2178,7 +2178,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 284991,
+        "views": 285029,
         "likes": 0,
         "comments": 0
       },
@@ -2209,7 +2209,7 @@
       "topics": [],
       "characters": [],
       "metrics": {
-        "views": 2087689,
+        "views": 2087810,
         "comments": 0,
         "duration": "7:26"
       },
@@ -2244,7 +2244,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 465566,
+        "views": 465593,
         "likes": 0,
         "comments": 0
       },
@@ -2278,7 +2278,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 251136,
+        "views": 251158,
         "likes": 0,
         "comments": 0
       },
@@ -2309,7 +2309,7 @@
       "topics": [],
       "characters": [],
       "metrics": {
-        "views": 1115656,
+        "views": 1115706,
         "comments": 0,
         "duration": "9:59"
       },
@@ -2345,7 +2345,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 289851,
+        "views": 289888,
         "likes": 0,
         "comments": 0
       },
@@ -2381,7 +2381,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 295854,
+        "views": 295887,
         "likes": 0,
         "comments": 0
       },
@@ -2417,7 +2417,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 292782,
+        "views": 292809,
         "likes": 0,
         "comments": 0
       },
@@ -2453,7 +2453,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 297772,
+        "views": 297806,
         "likes": 0,
         "comments": 0
       },
@@ -2489,7 +2489,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 281052,
+        "views": 281084,
         "likes": 0,
         "comments": 0
       },
@@ -2525,7 +2525,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 333205,
+        "views": 333237,
         "likes": 0,
         "comments": 0
       },
@@ -2561,7 +2561,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 383621,
+        "views": 383654,
         "likes": 0,
         "comments": 0
       },
@@ -2597,7 +2597,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 499195,
+        "views": 499234,
         "likes": 0,
         "comments": 0
       },
@@ -2634,7 +2634,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 308501,
+        "views": 308536,
         "likes": 0,
         "comments": 0
       },
@@ -2656,7 +2656,7 @@
       "contentType": "PV&动画短片",
       "title": "《异环》妮夏角色短片丨朋友",
       "body": "《异环》妮夏角色短片丨朋友",
-      "remark": "11:00发布 · 播放/阅读 118.6万 · 时长 14:30",
+      "remark": "11:00发布 · 播放/阅读 118.7万 · 时长 14:30",
       "analysis": "【PV&动画短片常规宣发】配合 1.5 版本「致电，空想迷数」节奏发布，承担信息触达与社区活跃维稳作用。",
       "url": "https://www.bilibili.com/video/BV1VSkZzVEPt",
       "altUrls": [],
@@ -2667,7 +2667,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 1186482,
+        "views": 1186550,
         "comments": 0,
         "duration": "14:30"
       },
@@ -2704,7 +2704,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 313256,
+        "views": 313327,
         "likes": 0,
         "comments": 0
       },
@@ -2741,7 +2741,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 278579,
+        "views": 278608,
         "likes": 0,
         "comments": 0
       },
@@ -2763,7 +2763,7 @@
       "contentType": "运营类",
       "title": "流形理论 | 特惠礼包",
       "body": "#绯愿的终幕曲# #异环妮夏# #异环#\n全新S级角色「妮夏」即将登场！我们为鉴定师带来了「流形理论」特惠礼包一览。\n*更多礼包详情，鉴定师可于版本更新后前往游戏内查看。",
-      "remark": "15:00发布 · 版本商业化直购礼包 · 播放/阅读 33.9万",
+      "remark": "15:00发布 · 版本商业化直购礼包 · 播放/阅读 34.0万",
       "analysis": "【付费性价比锚点】在卡池官宣前夕放出版本特惠直购礼包，配合新角色与时装上线降低中轻度玩家首充门槛。",
       "url": "https://www.bilibili.com/opus/1281589037558136837",
       "altUrls": [],
@@ -2778,7 +2778,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 339436,
+        "views": 339510,
         "likes": 0,
         "comments": 0
       },
@@ -2815,7 +2815,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 198734,
+        "views": 198766,
         "likes": 0,
         "comments": 0
       },
@@ -2850,7 +2850,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 195786,
+        "views": 195824,
         "likes": 0,
         "comments": 0
       },
@@ -2887,7 +2887,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 206225,
+        "views": 206256,
         "likes": 0,
         "comments": 0
       },
@@ -2924,7 +2924,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 222239,
+        "views": 222277,
         "likes": 0,
         "comments": 0
       },
@@ -2958,7 +2958,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 262598,
+        "views": 262661,
         "likes": 0,
         "comments": 0
       },
@@ -2997,7 +2997,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 269122,
+        "views": 269170,
         "likes": 0,
         "comments": 0,
         "shares": 0
@@ -3020,8 +3020,8 @@
       "contentType": "PV&动画短片",
       "title": "《异环》妮夏角色PV丨努力",
       "body": "互动抽奖 #绯愿的终幕曲# #异环妮夏# #异环#\n完成抓捕任务，做好工作总结和述职报告，努力给E.T.D六队的前辈们帮上忙！>>>https://www.bilibili.com/video/BV1g9kZz6Ejm\n即便现在还不够成熟，自己也已经准备好了迎接未来的一切挑战……\n至少此刻，妮夏还这么认为。 \n\n超自然都市开放世界RPG《异环》全新版本「绯愿的终幕曲」即将开启！立刻下载>>>https://www.biligame.com/detail/?id=111795\n\n嘿，你和《异环》好像很有缘！关注并转发本条动态即有机会获得——\n「环石」*500（10名）\n期待你得到这份好运！",
-      "remark": "11:00发布 · 重点角色剧情PV · 含互动抽奖 · 播放/阅读 121.9万 · 时长 13:14",
-      "analysis": "【角色声量主引擎】安排在卡池开启前 1 天 11:00 黄金窗口发布，通过叙事张力拉高「妮夏」情感共鸣；当前B站播放量达 121.9万，是单卡池周期内播放与讨论峰值最高的转化抓手，与次日卡池开放无缝衔接。",
+      "remark": "11:00发布 · 重点角色剧情PV · 含互动抽奖 · 播放/阅读 122.0万 · 时长 13:14",
+      "analysis": "【角色声量主引擎】安排在卡池开启前 1 天 11:00 黄金窗口发布，通过叙事张力拉高「妮夏」情感共鸣；当前B站播放量达 122.0万，是单卡池周期内播放与讨论峰值最高的转化抓手，与次日卡池开放无缝衔接。",
       "url": "https://www.bilibili.com/video/BV1g9kZz6Ejm",
       "altUrls": [
         {
@@ -3040,7 +3040,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 1219330,
+        "views": 1219581,
         "likes": 0,
         "comments": 0,
         "duration": "13:14",
@@ -3079,7 +3079,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 256014,
+        "views": 256073,
         "likes": 0,
         "comments": 0
       },
@@ -3113,7 +3113,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 377143,
+        "views": 377204,
         "likes": 0,
         "comments": 0
       },
@@ -3150,7 +3150,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 184402,
+        "views": 184457,
         "likes": 0,
         "comments": 0
       },
@@ -3190,7 +3190,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 288188,
+        "views": 288250,
         "likes": 2488,
         "comments": 858,
         "shares": 0
@@ -3213,7 +3213,7 @@
       "contentType": "常规物料",
       "title": "《异环》延迟开服公告",
       "body": "亲爱的鉴定师：\n《异环》原定于今日6:00-11:00进行的版本更新维护将延长，开服时间相应延迟，具体开服时间请留意后续官方公告。维护每延迟1小时将追加环石*100。\n\n● 补偿领取条件：2026年12月17日06:00前已创建角色的鉴定师\n● 发放时间：维护完成后通过游戏内邮件发放，请鉴定师注意及时领取\n\n由此给大家带来的不便，我们深表歉意。感谢各位鉴定师的理解与支持！ \n\n《异环》项目组",
-      "remark": "10:55发布 · 播放/阅读 41.8万",
+      "remark": "10:55发布 · 播放/阅读 41.9万",
       "analysis": "【常规物料常规宣发】配合 1.5 版本「致电，空想迷数」节奏发布，承担信息触达与社区活跃维稳作用。",
       "url": "https://www.bilibili.com/opus/1282639159179083832",
       "altUrls": [
@@ -3229,7 +3229,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 418428,
+        "views": 418669,
         "likes": 0,
         "comments": 0,
         "shares": 0
@@ -3252,8 +3252,8 @@
       "contentType": "音乐上架&EP",
       "title": "《异环》妮夏EP丨Halfway to Somewhere",
       "body": "《异环》妮夏EP丨Halfway to Somewhere\n互动抽奖 #绯愿的终幕曲# #异环妮夏# #异环#\n我留下的回忆 是否依旧存在>>>https://www.bilibili.com/video/BV1g9kZz6Euo\n如果愈合需要慢慢来\n我会侧耳 静静等待 \n\n超自然都市开放世界RPG《异环》全新版本「绯愿的终幕曲」立刻下载>>>https://www.biligame.com/detail/?id=111795\n\n嘿，你和《异环》好像很有缘！关注并转发本条动态即有机会获得——\n「环石」*500（10名）\n期待你得到这份好运！",
-      "remark": "11:00发布 · 角色专属单曲MV · 含互动抽奖 · 播放/阅读 62.0万 · 时长 3:51",
-      "analysis": "【音乐深度结合策略延续】延续公测期“重点五星角色标配专属单曲”策略，在卡池开启当日 11:00 发布「妮夏」角色 EP（播放 62.0万），用听觉记忆巩固角色人设并承接抽卡热度。",
+      "remark": "11:00发布 · 角色专属单曲MV · 含互动抽奖 · 播放/阅读 62.1万 · 时长 3:51",
+      "analysis": "【音乐深度结合策略延续】延续公测期“重点五星角色标配专属单曲”策略，在卡池开启当日 11:00 发布「妮夏」角色 EP（播放 62.1万），用听觉记忆巩固角色人设并承接抽卡热度。",
       "url": "https://www.bilibili.com/video/BV1g9kZz6Euo",
       "altUrls": [
         {
@@ -3272,7 +3272,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 620459,
+        "views": 621093,
         "likes": 0,
         "comments": 0,
         "duration": "3:51",
@@ -3308,7 +3308,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 266936,
+        "views": 267141,
         "likes": 0,
         "comments": 0
       },
@@ -3343,7 +3343,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 382242,
+        "views": 382318,
         "likes": 0,
         "comments": 0
       },
@@ -3365,7 +3365,7 @@
       "contentType": "音乐上架&EP",
       "title": "《异环》Merry go around现已上架音乐平台！",
       "body": "《异环》Merry go around现已上架音乐平台！ \n#异环#\n哦 糖霜色的狂欢 闪着魔法的一天\n烦恼先放一边 尽情地享受吧\n特地为你施展 让你微笑的咒语\n永远 永远不会完\n\n>>>专辑曲目\nMerry go around\nMerry go around-Instrumental \n\n超自然都市开放世界RPG《异环》全新版本「绯愿的终幕曲」现已开启！立刻下载>>>https://www.biligame.com/detail/?id=111795",
-      "remark": "14:29发布 · 全平台流媒体音源上架 · 播放/阅读 21.3万",
+      "remark": "14:29发布 · 全平台流媒体音源上架 · 播放/阅读 21.4万",
       "analysis": "【长尾音频扩散】卡池上线约 6 天后将版本核心角色角色单曲同步上架各大音乐流媒体，延长角色话题半衰期并触达站外泛二次元听众。",
       "url": "https://www.bilibili.com/opus/1283769162954440724",
       "altUrls": [],
@@ -3376,7 +3376,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 213481,
+        "views": 213570,
         "likes": 0,
         "comments": 0
       },
@@ -3398,7 +3398,7 @@
       "contentType": "音乐上架&EP",
       "title": "《异环》妮夏Halfway to Somewhere现已上架音乐平台！",
       "body": "《异环》妮夏Halfway to Somewhere现已上架音乐平台！ \n#绯愿的终幕曲# #异环妮夏# #异环#\n我留下的回忆 是否依旧存在\n如果愈合需要慢慢来\n我会侧耳 静静等待>>>https://www.bilibili.com/video/BV1g9kZz6Euo \n\n>>>专辑曲目\nHalfway to Somewhere\nHalfway to Somewhere-Instrumental",
-      "remark": "11:00发布 · 全平台流媒体音源上架 · 播放/阅读 20.3万",
+      "remark": "11:00发布 · 全平台流媒体音源上架 · 播放/阅读 20.7万",
       "analysis": "【长尾音频扩散】卡池上线约 6 天后将「妮夏」角色单曲同步上架各大音乐流媒体，延长角色话题半衰期并触达站外泛二次元听众。",
       "url": "https://www.bilibili.com/opus/1284866956541820928",
       "altUrls": [],
@@ -3413,7 +3413,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 203348,
+        "views": 206925,
         "likes": 0,
         "comments": 0
       },
@@ -3435,7 +3435,7 @@
       "contentType": "运营类",
       "title": "轨外之境「缄默环线」特别路线即将开启",
       "body": "#绯愿的终幕曲# #异环# \n亲爱的乘客，欢迎乘坐海特洛市异象列车「幽灵号」。特别路线「缄默环线」即将开放，列车即将启程，祝您旅途愉快。\n▸活动时间：2026/12/25 5:00:00 - 2027/1/8 4:59:59\n▸活动奖励：「缄默环线」特别路线开启期间，完成挑战即有机会获得[环石] [方斯] [行车日志]等奖励！\n▸参与条件：完成正篇任务「序章 - 全新的目的地 - 前往『伊波恩古董店』」。\n*更多信息请点击游戏内活动详情查看。 \n\n超自然都市开放世界RPG《异环》全新版本「绯愿的终幕曲」现已开启！立刻下载>>>https://www.biligame.com/detail/?id=111795",
-      "remark": "18:26发布 · 周期挑战活动路线 · 播放/阅读 10.5万",
+      "remark": "18:26发布 · 周期挑战活动路线 · 播放/阅读 13.9万",
       "analysis": "【双周常驻玩法轮换】每两周轮换一期特色主题路线（霜寒环线→云集环线），提供稳定中段活跃目标与资源产出，防止版本中后期长草。",
       "url": "https://www.bilibili.com/opus/1285353157647400960",
       "altUrls": [],
@@ -3447,7 +3447,40 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 104592,
+        "views": 139005,
+        "likes": 0,
+        "comments": 0
+      },
+      "hasLottery": false
+    },
+    {
+      "id": "bili-draw-419879800",
+      "date": "2026-12-24",
+      "time": "20:00",
+      "dateTime": "2026-12-24 20:00",
+      "compactDate": "1224",
+      "hour": 20,
+      "stage": {
+        "id": "stage-4",
+        "name": "12月及后续版本动态期",
+        "range": "12/01 起",
+        "badge": "最新动态"
+      },
+      "contentType": "常规物料",
+      "title": "拾光切片丨星落之夜许个愿",
+      "body": "#异环#\n伴随着铃铛的轻响，逐渐隐入夜幕的海特洛中，飘起了纷纷扬扬的雪花——\n各位鉴定师今晚打算如何度过呢？ \n\n🎁暖冬速递🎁\n▸兑换码：WINTERGIFTNTE\n▸兑换码内容：环石*30 + 方斯*50,000 + 资深猎人攻略*3\n▸兑换码有效期至：2027.1.31 23:59（UTC+8）",
+      "remark": "20:00发布 · 播放/阅读 8.2万",
+      "analysis": "【常规物料常规宣发】配合 1.5 版本「致电，空想迷数」节奏发布，承担信息触达与社区活跃维稳作用。",
+      "url": "https://www.bilibili.com/opus/1285377198672314391",
+      "altUrls": [],
+      "channel": "B站官方图文",
+      "mediaType": "image",
+      "topics": [
+        "#异环#"
+      ],
+      "characters": [],
+      "metrics": {
+        "views": 81773,
         "likes": 0,
         "comments": 0
       },
