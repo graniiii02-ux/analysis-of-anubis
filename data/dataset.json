@@ -3,11 +3,11 @@
     "game": "《异环》",
     "versionFocus": "1.5版本「致电，空想迷数」",
     "startDate": "2026-11-01",
-    "fetchedAt": "2026-12-29T15:42:55.145Z",
+    "fetchedAt": "2026-12-29T16:43:10.988Z",
     "totalPosts": 88,
-    "rawCount": 105,
+    "rawCount": 102,
     "videoCount": 13,
-    "totalVideoViews": 16845162,
+    "totalVideoViews": 16846295,
     "sourceStatus": [
       {
         "name": "B站《异环》官方账号 (UID 3546636978489848)",
@@ -18,8 +18,8 @@
       {
         "name": "《异环》官方网站公告 (yh.wanmei.com)",
         "ok": true,
-        "fetched": 9,
-        "detail": "公告 9 条"
+        "fetched": 6,
+        "detail": "公告 6 条"
       }
     ]
   },
@@ -46,7 +46,7 @@
     "topTopics": [
       {
         "tag": "#异环#",
-        "count": 84
+        "count": 82
       },
       {
         "tag": "#致电空想迷数#",
@@ -104,7 +104,7 @@
       "range": "11/01 - 11/11",
       "badge": "1.5 上半",
       "postCount": 20,
-      "totalViews": 5179277,
+      "totalViews": 5179426,
       "topTypes": [
         "运营类(9)",
         "角色相关(2)",
@@ -142,7 +142,7 @@
       "range": "11/20 - 11/30",
       "badge": "1.5 下半",
       "postCount": 15,
-      "totalViews": 3115725,
+      "totalViews": 3115777,
       "topTypes": [
         "运营类(7)",
         "角色相关(4)",
@@ -161,7 +161,7 @@
       "range": "12/01 起",
       "badge": "最新动态",
       "postCount": 45,
-      "totalViews": 8550160,
+      "totalViews": 8551092,
       "topTypes": [
         "常规物料(20)",
         "运营类(10)",
@@ -391,7 +391,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 238443,
+        "views": 238449,
         "likes": 0,
         "comments": 0
       },
@@ -428,7 +428,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 218422,
+        "views": 218426,
         "likes": 0,
         "comments": 0
       },
@@ -465,7 +465,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 246902,
+        "views": 246906,
         "likes": 0,
         "comments": 0
       },
@@ -502,7 +502,7 @@
         "真红"
       ],
       "metrics": {
-        "views": 210094,
+        "views": 210100,
         "likes": 0,
         "comments": 0
       },
@@ -536,7 +536,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 260350,
+        "views": 260354,
         "likes": 0,
         "comments": 0
       },
@@ -573,7 +573,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 243052,
+        "views": 243056,
         "likes": 0,
         "comments": 0
       },
@@ -607,7 +607,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 280852,
+        "views": 280856,
         "likes": 0,
         "comments": 0
       },
@@ -644,7 +644,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 223169,
+        "views": 223174,
         "likes": 0,
         "comments": 0
       },
@@ -681,7 +681,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 264567,
+        "views": 264572,
         "likes": 0,
         "comments": 0
       },
@@ -718,7 +718,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 280619,
+        "views": 280624,
         "likes": 0,
         "comments": 0
       },
@@ -760,7 +760,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 2258829,
+        "views": 2258857,
         "likes": 0,
         "comments": 0,
         "duration": "13:45",
@@ -796,7 +796,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 280900,
+        "views": 280905,
         "likes": 0,
         "comments": 0
       },
@@ -834,7 +834,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 365585,
+        "views": 365589,
         "likes": 2656,
         "comments": 730,
         "shares": 0
@@ -872,7 +872,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 293025,
+        "views": 293030,
         "likes": 0,
         "comments": 0
       },
@@ -914,7 +914,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 999172,
+        "views": 999263,
         "likes": 0,
         "comments": 0,
         "duration": "3:45",
@@ -951,7 +951,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 354945,
+        "views": 354949,
         "likes": 0,
         "comments": 0
       },
@@ -992,7 +992,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 1921276,
+        "views": 1921306,
         "likes": 0,
         "comments": 0,
         "duration": "15:47",
@@ -1057,7 +1057,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 387818,
+        "views": 387823,
         "likes": 0,
         "comments": 0
       },
@@ -1094,7 +1094,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 289006,
+        "views": 289013,
         "likes": 0,
         "comments": 0
       },
@@ -1128,7 +1128,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 325035,
+        "views": 325041,
         "likes": 0,
         "comments": 0
       },
@@ -1162,7 +1162,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 297718,
+        "views": 297723,
         "likes": 0,
         "comments": 0
       },
@@ -1198,7 +1198,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 451002,
+        "views": 451010,
         "likes": 0,
         "comments": 0
       },
@@ -1234,7 +1234,7 @@
         "绘莉"
       ],
       "metrics": {
-        "views": 402433,
+        "views": 402444,
         "likes": 0,
         "comments": 0
       },
@@ -1298,7 +1298,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 369998,
+        "views": 370004,
         "likes": 0,
         "comments": 0
       },
@@ -1336,7 +1336,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 563189,
+        "views": 563197,
         "likes": 0,
         "comments": 0,
         "shares": 0
@@ -1372,7 +1372,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 349623,
+        "views": 349630,
         "likes": 0,
         "comments": 0
       },
@@ -1409,7 +1409,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 245571,
+        "views": 245579,
         "likes": 0,
         "comments": 0
       },
@@ -1446,7 +1446,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 300286,
+        "views": 300292,
         "likes": 0,
         "comments": 0
       },
@@ -1488,7 +1488,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 684141,
+        "views": 684152,
         "likes": 0,
         "comments": 0,
         "duration": "6:05",
@@ -1527,7 +1527,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 246897,
+        "views": 246904,
         "likes": 0,
         "comments": 0
       },
@@ -1564,7 +1564,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 353239,
+        "views": 353246,
         "likes": 0,
         "comments": 0
       },
@@ -1601,7 +1601,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 244847,
+        "views": 244854,
         "likes": 0,
         "comments": 0
       },
@@ -1638,7 +1638,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 210407,
+        "views": 210414,
         "likes": 0,
         "comments": 0
       },
@@ -1675,7 +1675,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 248300,
+        "views": 248307,
         "likes": 0,
         "comments": 0
       },
@@ -1712,7 +1712,7 @@
         "卡厄斯"
       ],
       "metrics": {
-        "views": 298206,
+        "views": 298213,
         "likes": 0,
         "comments": 0
       },
@@ -1754,7 +1754,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 1814742,
+        "views": 1814753,
         "likes": 0,
         "comments": 0,
         "duration": "13:18",
@@ -1793,7 +1793,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 210997,
+        "views": 211004,
         "likes": 0,
         "comments": 0
       },
@@ -1833,7 +1833,7 @@
         "曳尔沐"
       ],
       "metrics": {
-        "views": 362388,
+        "views": 362399,
         "likes": 2181,
         "comments": 622,
         "shares": 0
@@ -1871,7 +1871,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 340184,
+        "views": 340191,
         "likes": 0,
         "comments": 0
       },
@@ -1913,7 +1913,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 616842,
+        "views": 616872,
         "likes": 0,
         "comments": 0,
         "duration": "3:20",
@@ -1949,7 +1949,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 381106,
+        "views": 381114,
         "likes": 0,
         "comments": 0
       },
@@ -1986,7 +1986,7 @@
         "Exe"
       ],
       "metrics": {
-        "views": 341589,
+        "views": 341597,
         "likes": 0,
         "comments": 0
       },
@@ -2017,7 +2017,7 @@
       "topics": [],
       "characters": [],
       "metrics": {
-        "views": 469539,
+        "views": 469552,
         "likes": 3684,
         "comments": 1319
       },
@@ -2052,7 +2052,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 529869,
+        "views": 529877,
         "likes": 0,
         "comments": 0
       },
@@ -2094,7 +2094,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 1373960,
+        "views": 1373994,
         "likes": 0,
         "comments": 0,
         "duration": "6:07",
@@ -2140,7 +2140,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 845963,
+        "views": 846012,
         "likes": 0,
         "comments": 0,
         "duration": "37:38",
@@ -2178,7 +2178,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 288988,
+        "views": 289008,
         "likes": 0,
         "comments": 0
       },
@@ -2209,7 +2209,7 @@
       "topics": [],
       "characters": [],
       "metrics": {
-        "views": 2108183,
+        "views": 2108329,
         "comments": 0,
         "duration": "7:26"
       },
@@ -2244,7 +2244,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 469219,
+        "views": 469235,
         "likes": 0,
         "comments": 0
       },
@@ -2278,7 +2278,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 254127,
+        "views": 254138,
         "likes": 0,
         "comments": 0
       },
@@ -2309,7 +2309,7 @@
       "topics": [],
       "characters": [],
       "metrics": {
-        "views": 1121532,
+        "views": 1121582,
         "comments": 0,
         "duration": "9:59"
       },
@@ -2345,7 +2345,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 294435,
+        "views": 294451,
         "likes": 0,
         "comments": 0
       },
@@ -2381,7 +2381,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 300746,
+        "views": 300766,
         "likes": 0,
         "comments": 0
       },
@@ -2417,7 +2417,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 297242,
+        "views": 297258,
         "likes": 0,
         "comments": 0
       },
@@ -2453,7 +2453,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 302310,
+        "views": 302326,
         "likes": 0,
         "comments": 0
       },
@@ -2489,7 +2489,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 285389,
+        "views": 285404,
         "likes": 0,
         "comments": 0
       },
@@ -2525,7 +2525,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 337674,
+        "views": 337688,
         "likes": 0,
         "comments": 0
       },
@@ -2561,7 +2561,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 388086,
+        "views": 388103,
         "likes": 0,
         "comments": 0
       },
@@ -2597,7 +2597,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 504101,
+        "views": 504123,
         "likes": 0,
         "comments": 0
       },
@@ -2634,7 +2634,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 312668,
+        "views": 312688,
         "likes": 0,
         "comments": 0
       },
@@ -2667,7 +2667,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 1193669,
+        "views": 1193723,
         "comments": 0,
         "duration": "14:30"
       },
@@ -2704,7 +2704,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 317764,
+        "views": 317780,
         "likes": 0,
         "comments": 0
       },
@@ -2741,7 +2741,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 282631,
+        "views": 282650,
         "likes": 0,
         "comments": 0
       },
@@ -2778,7 +2778,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 345709,
+        "views": 345726,
         "likes": 0,
         "comments": 0
       },
@@ -2815,7 +2815,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 203020,
+        "views": 203040,
         "likes": 0,
         "comments": 0
       },
@@ -2850,7 +2850,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 201003,
+        "views": 201030,
         "likes": 0,
         "comments": 0
       },
@@ -2887,7 +2887,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 210435,
+        "views": 210456,
         "likes": 0,
         "comments": 0
       },
@@ -2924,7 +2924,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 226878,
+        "views": 226898,
         "likes": 0,
         "comments": 0
       },
@@ -2958,7 +2958,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 268945,
+        "views": 268975,
         "likes": 0,
         "comments": 0
       },
@@ -2983,12 +2983,7 @@
       "remark": "18:45发布 · 版本更新前资源预载 · 播放/阅读 27.5万",
       "analysis": "【开服留存保障】提前 48 小时开放 PC 端资源预载，削峰填谷降低更新日下载流失，确保版本首日活跃顺利冲高。",
       "url": "https://www.bilibili.com/opus/1282018240084574213",
-      "altUrls": [
-        {
-          "channel": "官方网站公告",
-          "url": "https://yh.wanmei.com/news/gamebroad/20261215/265583.html"
-        }
-      ],
+      "altUrls": [],
       "channel": "B站官方图文",
       "mediaType": "image",
       "topics": [
@@ -2997,10 +2992,9 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 274861,
+        "views": 274886,
         "likes": 0,
-        "comments": 0,
-        "shares": 0
+        "comments": 0
       },
       "hasLottery": false
     },
@@ -3040,7 +3034,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 1238841,
+        "views": 1239009,
         "likes": 0,
         "comments": 0,
         "duration": "13:14",
@@ -3079,7 +3073,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 262867,
+        "views": 262902,
         "likes": 0,
         "comments": 0
       },
@@ -3113,7 +3107,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 384276,
+        "views": 384313,
         "likes": 0,
         "comments": 0
       },
@@ -3150,7 +3144,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 190698,
+        "views": 190732,
         "likes": 0,
         "comments": 0
       },
@@ -3175,25 +3169,17 @@
       "remark": "12:00发布 · 播放/阅读 29.5万 · 评论 858",
       "analysis": "【版本切换节点公告】明确停服维护窗口、玩法临时关闭说明与更新内容清单，属于标准运营保障动作，评论区也是收集玩家版本舆情的核心入口。",
       "url": "https://www.bilibili.com/read/cv54406441",
-      "altUrls": [
-        {
-          "channel": "官方网站公告",
-          "url": "https://yh.wanmei.com/news/gamebroad/20261216/265608.html"
-        }
-      ],
+      "altUrls": [],
       "channel": "B站官方专栏",
       "mediaType": "article",
-      "topics": [
-        "#异环#"
-      ],
+      "topics": [],
       "characters": [
         "Exe"
       ],
       "metrics": {
-        "views": 295240,
+        "views": 295284,
         "likes": 2497,
-        "comments": 858,
-        "shares": 0
+        "comments": 858
       },
       "hasLottery": false
     },
@@ -3216,23 +3202,15 @@
       "remark": "10:55发布 · 播放/阅读 44.1万",
       "analysis": "【常规物料常规宣发】配合 1.5 版本「致电，空想迷数」节奏发布，承担信息触达与社区活跃维稳作用。",
       "url": "https://www.bilibili.com/opus/1282639159179083832",
-      "altUrls": [
-        {
-          "channel": "官方网站公告",
-          "url": "https://yh.wanmei.com/news/gamebroad/20261217/265659.html"
-        }
-      ],
+      "altUrls": [],
       "channel": "B站官方图文",
       "mediaType": "image",
-      "topics": [
-        "#异环#"
-      ],
+      "topics": [],
       "characters": [],
       "metrics": {
-        "views": 440616,
+        "views": 440722,
         "likes": 0,
-        "comments": 0,
-        "shares": 0
+        "comments": 0
       },
       "hasLottery": false
     },
@@ -3272,7 +3250,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 668012,
+        "views": 668443,
         "likes": 0,
         "comments": 0,
         "duration": "3:51",
@@ -3308,7 +3286,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 283618,
+        "views": 283749,
         "likes": 0,
         "comments": 0
       },
@@ -3343,7 +3321,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 391693,
+        "views": 391749,
         "likes": 0,
         "comments": 0
       },
@@ -3376,7 +3354,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 224189,
+        "views": 224251,
         "likes": 0,
         "comments": 0
       },
@@ -3413,7 +3391,7 @@
         "妮夏"
       ],
       "metrics": {
-        "views": 260058,
+        "views": 260222,
         "likes": 0,
         "comments": 0
       },
@@ -3435,7 +3413,7 @@
       "contentType": "常规物料",
       "title": "海特洛之声丨办公室一隅",
       "body": "#异环#\n「干嘛，都说了不要在我的角上乱挂东西……」\n「哎呀果果就一次嘛！等等拍完照我就帮你摘掉~~」\n「带子再挂高点吧～方塔苏斯，你手上的东西是不是在向地面做加速直线运动？」\n「咳咳……💢💢」",
-      "remark": "15:17发布 · 播放/阅读 36.5万",
+      "remark": "15:17发布 · 播放/阅读 36.6万",
       "analysis": "【常规物料常规宣发】配合 1.5 版本「致电，空想迷数」节奏发布，承担信息触达与社区活跃维稳作用。",
       "url": "https://www.bilibili.com/opus/1285593665022984199",
       "altUrls": [],
@@ -3446,7 +3424,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 365265,
+        "views": 365709,
         "likes": 0,
         "comments": 0
       },
@@ -3480,7 +3458,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 296552,
+        "views": 296753,
         "likes": 0,
         "comments": 0
       },
@@ -3502,7 +3480,7 @@
       "contentType": "常规物料",
       "title": "拾光切片丨星落之夜许个愿",
       "body": "#异环#\n伴随着铃铛的轻响，逐渐隐入夜幕的海特洛中，飘起了纷纷扬扬的雪花——\n各位鉴定师今晚打算如何度过呢？ \n\n🎁暖冬速递🎁\n▸兑换码：WINTERGIFTNTE\n▸兑换码内容：环石*30 + 方斯*50,000 + 资深猎人攻略*3\n▸兑换码有效期至：2027.1.31 23:59（UTC+8）",
-      "remark": "20:00发布 · 播放/阅读 40.2万",
+      "remark": "20:00发布 · 播放/阅读 40.3万",
       "analysis": "【常规物料常规宣发】配合 1.5 版本「致电，空想迷数」节奏发布，承担信息触达与社区活跃维稳作用。",
       "url": "https://www.bilibili.com/opus/1285377198672314391",
       "altUrls": [],
@@ -3513,7 +3491,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 402462,
+        "views": 402714,
         "likes": 0,
         "comments": 0
       },
@@ -3547,7 +3525,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 407581,
+        "views": 408117,
         "likes": 0,
         "comments": 0
       },
@@ -3569,7 +3547,7 @@
       "contentType": "常规物料",
       "title": "格赫罗斯岛传讯 | 夭夭",
       "body": "#异环夭夭# #异环#\n「您好，我是夭夭，初次见面，还请多多指教。」 \n\n超自然都市开放世界RPG《异环》全新版本「绯愿的终幕曲」现已开启！立刻下载>>>https://www.biligame.com/detail/?id=111795",
-      "remark": "11:00发布 · 播放/阅读 30.5万",
+      "remark": "11:00发布 · 播放/阅读 30.6万",
       "analysis": "【常规物料常规宣发】配合 1.5 版本「致电，空想迷数」节奏发布，承担信息触达与社区活跃维稳作用。",
       "url": "https://www.bilibili.com/opus/1286351297241415683",
       "altUrls": [],
@@ -3581,7 +3559,7 @@
       ],
       "characters": [],
       "metrics": {
-        "views": 305440,
+        "views": 306069,
         "likes": 0,
         "comments": 0
       },
